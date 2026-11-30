@@ -18,7 +18,7 @@ jobs:
       - name: Install NSIS
         uses: negrutiu/nsis-install@v2
       - name: Build and package
-        run: dotnet run --project build -- compile
+        run: dotnet publish Froststrap/Froststrap.csproj -c Release -r win-x64 -o .build/msbuild -p:PublishProfile=Publish-windows-x64 --no-restore --nologo
       - uses: actions/upload-artifact@v7
         with:
           name: leafstrap-release-win-x64-${{ github.sha }}
@@ -39,7 +39,7 @@ jobs:
       - name: Restore application
         run: dotnet restore Froststrap/Froststrap.csproj -r osx-arm64 --nologo
       - name: Publish
-        run: dotnet run --project build -- compile
+        run: dotnet publish Froststrap/Froststrap.csproj -c Release -r osx-arm64 -o .build/msbuild -p:PublishProfile=Publish-osx-arm64 --no-restore --nologo
       - uses: actions/upload-artifact@v6
         with:
           name: leafstrap-debug-macos-arm64-${{ github.sha }}
@@ -60,7 +60,7 @@ jobs:
       - name: Restore application
         run: dotnet restore Froststrap/Froststrap.csproj -r linux-x64 --nologo
       - name: Publish
-        run: dotnet run --project build -- compile
+        run: dotnet publish Froststrap/Froststrap.csproj -c Release -r linux-x64 -o .build/msbuild -p:PublishProfile=Publish-linux-x64 --no-restore --nologo
       - uses: actions/upload-artifact@v6
         with:
           name: leafstrap-debug-linux-x64-${{ github.sha }}

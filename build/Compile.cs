@@ -26,6 +26,7 @@ public partial class Build : FalloutBuild
                 : $"linux-{architecture}";
 
         Log.Information("Runtime identifier: {Value}", runtimeIdentifier);
+        string publishProfile = $"Publish-{runtimeIdentifier}";
 
         var process = new Process();
         process.StartInfo.FileName = "dotnet";
@@ -34,6 +35,7 @@ public partial class Build : FalloutBuild
                                       $"-c {Configuration} " +
                                       $"-r {runtimeIdentifier} " +
                                       $"-o \"{outputDirectory}\" " +
+                                      $"-p:PublishProfile={publishProfile} " +
                                       $"-p:PublishReadyToRun=false " +
                                       $"--no-restore " +
                                       $"--nologo";
