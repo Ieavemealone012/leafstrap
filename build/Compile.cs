@@ -30,12 +30,13 @@ public partial class Build : FalloutBuild
         var process = new Process();
         process.StartInfo.FileName = "dotnet";
         
-        process.StartInfo.Arguments = $"msbuild \"{project.Path}\" " +
-                                      $"-p:Configuration={Configuration} " +
-                                      $"-p:RuntimeIdentifier={runtimeIdentifier} " +
+        process.StartInfo.Arguments = $"publish \"{project.Path}\" " +
+                                      $"-c {Configuration} " +
+                                      $"-r {runtimeIdentifier} " +
+                                      $"-o \"{outputDirectory}\" " +
                                       $"-p:PublishReadyToRun=false " +
-                                      $"-p:OutputPath=\"{outputDirectory}\" " +
-                                      $"-nologo";
+                                      $"--no-restore " +
+                                      $"--nologo";
                                       
         process.StartInfo.UseShellExecute = false;
         
@@ -44,7 +45,7 @@ public partial class Build : FalloutBuild
 
         if (process.ExitCode != 0)
         {
-            throw new Exception($"MSBuild failed with exit code {process.ExitCode}");
+            throw new Exception($"Publish failed for {runtimeIdentifier} with exit code {process.ExitCode}");
         }
 	}
 }
