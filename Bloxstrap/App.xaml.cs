@@ -26,7 +26,7 @@ namespace Bloxstrap
         public const string ProjectOwner = "Ieavemealone012";
         public const string ProjectRepository = "Ieavemealone012/leafstrap";
         public const string ProjectDownloadLink = "https://github.com/Ieavemealone012/leafstrap/releases";
-        public const string ProjectHelpLink = "https://github.com/bloxstraplabs/bloxstrap/wiki";
+        public const string ProjectHelpLink = "https://corestrap.app/wiki/";
         public const string ProjectSupportLink = "https://github.com/Ieavemealone012/leafstrap/issues/new";
         public const string ProjectRemoteDataLink = "https://raw.githubusercontent.com/RealMeddsam/config/refs/heads/main/Data.json";
 

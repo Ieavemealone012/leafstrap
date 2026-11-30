@@ -17,5 +17,5 @@ if (-not $?) { exit 1 }
 & $dotnetTool publish $project -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o $publishDirectory
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-& $dotnetTool build (Join-Path $installerRoot "LeafstrapInstaller.wixproj") -c Release -p:AppVersion=1.0.7 -p:PublishDir=$publishDirectory
+& $dotnetTool build (Join-Path $installerRoot "LeafstrapInstaller.wixproj") -c Release -p:AppVersion=1.0.8 -p:PublishDir=$publishDirectory
 exit $LASTEXITCODE

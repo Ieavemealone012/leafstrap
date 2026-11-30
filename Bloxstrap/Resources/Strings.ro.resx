@@ -271,7 +271,7 @@
     <value>Bootstrapper Issues</value>
   </data>
   <data name="Menu.Help.DiscordRichPresenceNotWorking">
-    <value>[Discord Rich Presence Broken](https://github.com/bloxstraplabs/bloxstrap/wiki/Discord-Rich-Presence-does-not-work)</value>
+    <value>[Discord Rich Presence Broken](https://corestrap.app/wiki/help/discord-rich-presence-not-working/)</value>
   </data>
   <data name="Menu.Help.SetupFailed">
     <value>[Failed Custom Bootstrapper Setup](https://github.com/Meddsam/Leafstrap/wiki/Bootstrapper-Common-Issues#custom-bootstrapper-setup-failed)</value>
@@ -283,13 +283,13 @@
     <value>Features</value>
   </data>
   <data name="Menu.Help.ServerInformation">
-    <value>[Server Information](https://github.com/bloxstraplabs/bloxstrap/wiki/What-is-activity-tracking%3F#server-information-viewing)</value>
+    <value>[Server Information](https://corestrap.app/wiki/features/activity-tracking/#server-information-viewing)</value>
   </data>
   <data name="Menu.Help.GameHistory">
-    <value>[Game History](https://github.com/bloxstraplabs/bloxstrap/wiki/What-is-activity-tracking%3F#game-history-viewing)</value>
+    <value>[Game History](https://corestrap.app/wiki/features/activity-tracking/#game-history-viewing)</value>
   </data>
   <data name="Menu.Help.DiscordRichPresence">
-    <value>[Discord Rich Presence](https://github.com/bloxstraplabs/bloxstrap/wiki/What-is-activity-tracking%3F#discord-rich-presence)</value>
+    <value>[Discord Rich Presence](https://corestrap.app/wiki/features/discord-rich-presence/)</value>
   </data>
   <data name="Menu.Help.MessageLogsAndPlayerLogs">
     <value>[Message Logs and Player Logs](https://github.com/Meddsam/Leafstrap/wiki/Features#message-logs-and-player-logs)</value>
@@ -823,7 +823,7 @@ Doriți să actualizați versiunea instalată în prezent?</value>
   </data>
   <data name="Menu.Appearance.Launcher.Description">
     <value>Choose a launch screen style. Note: Dark theme isn’t supported for Legacy or Vista.
-For more custom launchers, visit the official Bloxstrap Discord server.</value>
+For more custom launchers, visit the official Corestrap Discord server.</value>
   </data>
   <data name="Menu.Appearance.Launcher.Title">
     <value>Launcher</value>
@@ -906,10 +906,10 @@ For more custom launchers, visit the official Bloxstrap Discord server.</value>
   <data name="Menu.Bootstrapper.Cleaner.Logs.Description">
     <value>Old log files will be deleted.</value>
   </data>
-  <data name="Menu.Bootstrapper.Cleaner.IncludeBloxstrap.Title">
+  <data name="Menu.Bootstrapper.Cleaner.IncludeLeafstrap.Title">
     <value>Leafstrap logs</value>
   </data>
-  <data name="Menu.Bootstrapper.Cleaner.IncludeBloxstrap.Description">
+  <data name="Menu.Bootstrapper.Cleaner.IncludeLeafstrap.Description">
     <value>Leafstrap logs will be deleted.</value>
   </data>
   <data name="Menu.FastFlagEditor.BannerText">
@@ -1647,7 +1647,7 @@ Leafstrap a fost instalat la „{1}”.</value>
     <value>Leafstrap nu a putut crea comenzi rapide pentru Desktop și meniul de Pornire. Încearcă să le creezi mai târziu în setări.</value>
   </data>
   <data name="Dialog.Exception.Info.2.Alt">
-    <value>Verificați mai întâi [Bloxstrap Wiki]({0}) pentru a vedea dacă această problemă a fost deja rezolvată printr-o soluție.
+    <value>Verificați mai întâi [Corestrap Wiki]({0}) pentru a vedea dacă această problemă a fost deja rezolvată printr-o soluție.
 
 Dacă nu, atunci vă rugăm să raportați această excepție deținătorilor acestei bifurcații. NU raportați acest lucru pe problemele GitHub ale Leafstrap-ului, deoarece acesta este un element neoficial.</value>
   </data>
@@ -2093,18 +2093,18 @@ Would you like to switch your preferred channel to {0}?</value>
     <value>The specified channel either doesn't exist or is private</value>
   </data>
   <data name="Installer.FailedToImportSettings">
-    <value>Failed to import Bloxstrap settings.
+    <value>Failed to import Corestrap settings.
 
 {0}</value>
   </data>
   <data name="Installer.ImportSettings">
-    <value>Import settings from Bloxstrap</value>
+    <value>Import settings from Corestrap</value>
   </data>
   <data name="Bootstrapper.Dialog.AnselDisabled">
     <value>Ansel is not supported.
 You can no longer use Bloxshade with Leafstrap.</value>
   </data>
-  <data name="Bootstrapper.Status.UpgradingBloxstrap">
+  <data name="Bootstrapper.Status.UpgradingLeafstrap">
     <value>Se obține cel mai nou Leafstrap...</value>
   </data>
   <data name="Menu.Froststrap.Description">
@@ -2315,7 +2315,7 @@ You can no longer use Bloxshade with Leafstrap.</value>
     <value>Choose the format for copying JSON.</value>
   </data>
   <data name="Installer.InstallationNotFound">
-    <value>Bloxstrap installation was not found.</value>
+    <value>Leafstrap installation was not found.</value>
   </data>
   <data name="Menu.FastFlags.Presets.WhiteSky.Description">
     <value>Can make the whole screen white if the game has no default sky. Note: this uses gray sky flag.</value>

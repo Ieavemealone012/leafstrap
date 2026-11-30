@@ -111,8 +111,9 @@ namespace Bloxstrap.UI.ViewModels.Installer
 
             string localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
 
-            if (Directory.Exists(Path.Combine(localAppData, "Bloxstrap")))
-                availableSources.Add(ImportSettingsFrom.Bloxstrap);
+            if (Directory.Exists(Path.Combine(localAppData, "Corestrap")) ||
+                Directory.Exists(Path.Combine(localAppData, "Bloxstrap")))
+                availableSources.Add(ImportSettingsFrom.Corestrap);
 
             if (Directory.Exists(Path.Combine(localAppData, "Fishstrap")))
                 availableSources.Add(ImportSettingsFrom.Fishstrap);

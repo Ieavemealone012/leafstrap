@@ -2018,7 +2018,7 @@ namespace Bloxstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to An exception occurred while running Froststrap/Bloxstrap.
+        ///   Looks up a localized string similar to An exception occurred while running Leafstrap/Corestrap.
         /// </summary>
         public static string Dialog_Exception_Info_1 {
             get {
@@ -2027,7 +2027,7 @@ namespace Bloxstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Check the [Bloxstrap Wiki]({0}) first to see if this problem has already been addressed with a fix.
+        ///   Looks up a localized string similar to Check the [Corestrap Wiki]({0}) first to see if this problem has already been addressed with a fix.
         ///
         ///If not, then please report this exception through a [GitHub issue]({1}) along with a copy of the log file that was created..
         /// </summary>
@@ -2038,9 +2038,9 @@ namespace Bloxstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Check the [Bloxstrap Wiki]({0}) first to see if this problem has already been addressed with a fix.
+        ///   Looks up a localized string similar to Check the [Corestrap Wiki]({0}) first to see if this problem has already been addressed with a fix.
         ///
-        ///If not, then please report this exception to the maintainers of this fork. Do NOT report this to Bloxstrap&apos;s GitHub issues, as this is an unoffical build..
+        ///If not, then please report this exception to the maintainers of this fork. Do NOT report this to Corestrap&apos;s GitHub issues, as this is an unofficial build..
         /// </summary>
         public static string Dialog_Exception_Info_2_Alt {
             get {
@@ -2673,7 +2673,7 @@ namespace Bloxstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Failed to import Bloxstrap settings.
+        ///   Looks up a localized string similar to Failed to import Corestrap settings.
         ///
         ///{0}.
         /// </summary>
@@ -2684,7 +2684,7 @@ namespace Bloxstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Import settings from Bloxstrap.
+        ///   Looks up a localized string similar to Import settings from Corestrap.
         /// </summary>
         public static string Installer_ImportSettings {
             get {
@@ -2924,7 +2924,7 @@ namespace Bloxstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to These are all of the people who have made notable contributions to Froststrap and Bloxstrap, shaping them into what they are today..
+        ///   Looks up a localized string similar to These are all of the people who have made notable contributions to Leafstrap and Corestrap, shaping them into what they are today..
         /// </summary>
         public static string Menu_About_Contributors_Description {
             get {
@@ -2942,7 +2942,7 @@ namespace Bloxstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to A Fishstrap/Bloxstrap Fork..
+        ///   Looks up a localized string similar to A Fishstrap/Corestrap fork..
         /// </summary>
         public static string Menu_About_Description {
             get {
@@ -3285,7 +3285,7 @@ namespace Bloxstrap.Resources {
         
         /// <summary>
         ///   Looks up a localized string similar to Choose a launch screen style. Note: Dark theme isn’t supported for Legacy or Vista.
-        ///For more custom launchers, visit the official Bloxstrap Discord server..
+        ///For more custom launchers, visit the official Corestrap Discord server..
         /// </summary>
         public static string Menu_Appearance_Launcher_Description {
             get {

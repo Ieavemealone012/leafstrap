@@ -31,7 +31,7 @@
 
 ---
 
-## Key Improvements Over Bloxstrap
+## Key Improvements Over Corestrap
 
 ### Integrations
 - Player and message logs are now combined into **Logs Menu**
@@ -84,7 +84,7 @@
 
 ### Extra Features
 - Remembers the last opened tab
-- Import settings from other bootstrappers easily like Fishstrap and Bloxstrap
+- Import settings from other bootstrappers easily, including Fishstrap and Corestrap
 - Built-in PC tweaks for performance optimization
 - Create game shortcuts for faster game joining
 - Includes a hidden Easter egg page and game

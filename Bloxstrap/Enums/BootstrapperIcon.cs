@@ -24,7 +24,7 @@
         Icon2025,
         [EnumName(FromTranslation = "Common.Custom")]
         IconCustom,
-        [EnumName(StaticName = "Bloxstrap (Classic)")]
+        [EnumName(StaticName = "Corestrap")]
         IconBloxstrapClassic
     }
 }

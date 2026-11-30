@@ -3,7 +3,7 @@
     public enum ImportSettingsFrom
     {
         None,
-        Bloxstrap,
+        Corestrap,
         Froststrap,
         Fishstrap,
         Lunastrap,

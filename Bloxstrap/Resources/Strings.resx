@@ -345,10 +345,10 @@ Click for more information</value>
     <value>Copy log contents</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>An exception occurred while running Leafstrap/Bloxstrap</value>
+    <value>An exception occurred while running Leafstrap/Corestrap</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
-    <value>Check the [Bloxstrap Wiki]({0}) first to see if this problem has already been addressed with a fix.
+    <value>Check the [Corestrap Wiki]({0}) first to see if this problem has already been addressed with a fix.
 
 If not, then please report this exception through a [GitHub issue]({1}) along with a copy of the log file that was created.</value>
   </data>
@@ -620,7 +620,7 @@ If not, then please report this exception through a [GitHub issue]({1}) along wi
   <data name="CustomTheme.Errors.SetupFailed" xml:space="preserve">
     <value>Failed to setup custom bootstrapper: {0}.
 Defaulting to {1}.</value>
-    <comment>{0} is the error reason, {1} is the theme name (e.g. Bloxstrap (Classic))</comment>
+    <comment>{0} is the error reason, {1} is the theme name (e.g. Corestrap)</comment>
   </data>
   <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
     <value>No custom theme selected.</value>
@@ -651,7 +651,7 @@ Would you like to upgrade your currently installed version?</value>
     <value>Code</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>These are all of the people who have made notable contributions to Leafstrap and Bloxstrap, shaping them into what they are today.</value>
+    <value>These are all of the people who have made notable contributions to Leafstrap and Corestrap, shaping them into what they are today.</value>
   </data>
   <data name="Menu.About.Contributors.Contributors" xml:space="preserve">
     <value>Contributors</value>
@@ -660,7 +660,7 @@ Would you like to upgrade your currently installed version?</value>
     <value>Inspirations</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>A Fishstrap/Bloxstrap Fork.</value>
+    <value>A Fishstrap/Corestrap fork.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord Server</value>
@@ -743,7 +743,7 @@ Would you like to upgrade your currently installed version?</value>
   </data>
   <data name="Menu.Appearance.Launcher.Description" xml:space="preserve">
     <value>Choose a launch screen style. Note: Dark theme isn’t supported for Legacy or Vista.
-For more custom launchers, visit the official Bloxstrap Discord server.</value>
+For more custom launchers, visit the official Corestrap Discord server.</value>
   </data>
   <data name="Menu.Appearance.Launcher.Title" xml:space="preserve">
     <value>Launcher</value>
@@ -1403,9 +1403,9 @@ Leafstrap was installed at "{1}".</value>
     <value>Leafstrap was unable to create shortcuts for the Desktop and Start Menu. Try creating them later through the settings.</value>
   </data>
   <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
-    <value>Check the [Bloxstrap Wiki]({0}) first to see if this problem has already been addressed with a fix.
+    <value>Check the [Corestrap Wiki]({0}) first to see if this problem has already been addressed with a fix.
 
-If not, then please report this exception to the maintainers of this fork. Do NOT report this to Bloxstrap's GitHub issues, as this is an unoffical build.</value>
+If not, then please report this exception to the maintainers of this fork. Do NOT report this to Corestrap's GitHub issues, as this is an unofficial build.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
   </data>
   <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
@@ -1823,12 +1823,12 @@ Would you like to switch your preferred channel to {0}?</value>
     <value>The specified channel either doesn't exist or is private</value>
   </data>
   <data name="Installer.FailedToImportSettings" xml:space="preserve">
-    <value>Failed to import Bloxstrap settings.
+    <value>Failed to import Corestrap settings.
 
 {0}</value>
   </data>
   <data name="Installer.ImportSettings" xml:space="preserve">
-    <value>Import settings from Bloxstrap</value>
+    <value>Import settings from Corestrap</value>
   </data>
   <data name="Installer.InstallationNotFound" xml:space="preserve">
     <value>No bootstrapper installation was found.</value>

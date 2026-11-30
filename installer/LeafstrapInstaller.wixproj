@@ -2,7 +2,7 @@
   <PropertyGroup>
     <OutputType>Package</OutputType>
     <OutputName>Leafstrap-windows-x64</OutputName>
-    <AppVersion Condition="'$(AppVersion)' == ''">1.0.7</AppVersion>
+    <AppVersion Condition="'$(AppVersion)' == ''">1.0.8</AppVersion>
     <PublishDir Condition="'$(PublishDir)' == ''">..\Bloxstrap\bin\Release\net10.0-windows\publish\win-x64</PublishDir>
     <DefineConstants>PublishDir=$(PublishDir);AppVersion=$(AppVersion)</DefineConstants>
     <!-- ICE validation requires the Windows Installer service, which is not

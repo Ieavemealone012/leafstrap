@@ -18,8 +18,6 @@ namespace Bloxstrap
 
         private static string StartMenuShortcut => Path.Combine(Paths.WindowsStartMenu, $"{App.ProjectName}.lnk");
 
-        public string BloxstrapInstallDirectory = Path.Combine(Paths.LocalAppData, "Bloxstrap"); // default directory for bloxstrap
-                                                                                                 // TODO dynamically fetch from uninstall/player registry keys
         public string InstallLocation = Path.Combine(Paths.LocalAppData, App.ProjectName);
 
         public bool ExistingDataPresent => File.Exists(Path.Combine(InstallLocation, "Settings.json"));
@@ -29,6 +27,7 @@ namespace Bloxstrap
         public bool CreateStartMenuShortcuts = true;
 
         public bool ImportSettings =
+            Directory.Exists(Path.Combine(Paths.LocalAppData, "Corestrap")) ||
             Directory.Exists(Path.Combine(Paths.LocalAppData, "Bloxstrap")) ||
             Directory.Exists(Path.Combine(Paths.LocalAppData, "Fishstrap")) ||
             Directory.Exists(Path.Combine(Paths.LocalAppData, "Lunastrap")) ||
@@ -38,7 +37,7 @@ namespace Bloxstrap
 
         public string InstallLocationError { get; set; } = "";
 
-        public ImportSettingsFrom ImportSource { get; set; } = ImportSettingsFrom.Bloxstrap;
+        public ImportSettingsFrom ImportSource { get; set; } = ImportSettingsFrom.Corestrap;
 
         // anything we want copied should be put in here
         // root directory only
@@ -107,7 +106,7 @@ namespace Bloxstrap
 
             WindowsRegistry.RegisterApis();
 
-            // only register player, for the scenario where the user installs bloxstrap, closes it,
+            // only register player, for the scenario where the user installs Leafstrap, closes it,
             // and then launches from the website expecting it to work
             // studio can be implicitly registered when it's first launched manually or if its configuration files are present
             WindowsRegistry.RegisterPlayer();
@@ -673,7 +672,7 @@ namespace Bloxstrap
             {
 #pragma warning disable CS0162 // Unreachable code detected
                 if (false)
-                    Utilities.ShellExecute($"https://github.com/{App.ProjectRepository}/wiki/Release-notes-for-Bloxstrap-v{currentVer}");
+                    Utilities.ShellExecute($"https://github.com/{App.ProjectRepository}/releases/tag/v{currentVer}");
 #pragma warning restore CS0162 // Unreachable code detected
             }
             else
@@ -700,7 +699,9 @@ namespace Bloxstrap
 
             string sourceDir = ImportSource switch
             {
-                ImportSettingsFrom.Bloxstrap => Path.Combine(Paths.LocalAppData, "Bloxstrap"),
+                ImportSettingsFrom.Corestrap => Directory.Exists(Path.Combine(Paths.LocalAppData, "Corestrap"))
+                    ? Path.Combine(Paths.LocalAppData, "Corestrap")
+                    : Path.Combine(Paths.LocalAppData, "Bloxstrap"), // pre-rename compatibility
                 ImportSettingsFrom.Fishstrap => Path.Combine(Paths.LocalAppData, "Fishstrap"),
                 ImportSettingsFrom.Lunastrap => Path.Combine(Paths.LocalAppData, "Lunastrap"),
                 ImportSettingsFrom.Luczystrap => Path.Combine(Paths.LocalAppData, "Luczystrap"),

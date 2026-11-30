@@ -1027,7 +1027,7 @@ namespace Bloxstrap
             try
             {
 #if DEBUG_UPDATER
-        string downloadLocation = Path.Combine(Paths.TempUpdates, "Bloxstrap.exe");
+        string downloadLocation = Path.Combine(Paths.TempUpdates, "Leafstrap.exe");
         Directory.CreateDirectory(Paths.TempUpdates);
         File.Copy(Paths.Process, downloadLocation, overwrite: true);
 #else
@@ -1873,7 +1873,7 @@ namespace Bloxstrap
                     {
                         Frontend.ShowConnectivityDialog(
                             Strings.Dialog_Connectivity_UnableToDownload,
-                            String.Format(Strings.Dialog_Connectivity_UnableToDownloadReason, "[https://github.com/bloxstraplabs/bloxstrap/wiki/Bloxstrap-is-unable-to-download-Roblox](https://github.com/bloxstraplabs/bloxstrap/wiki/Bloxstrap-is-unable-to-download-Roblox)"),
+                            String.Format(Strings.Dialog_Connectivity_UnableToDownloadReason, "[https://corestrap.app/wiki/help/corestrap-cannot-download-roblox/](https://corestrap.app/wiki/help/corestrap-cannot-download-roblox/)"),
                             MessageBoxImage.Error,
                             ex
                         );

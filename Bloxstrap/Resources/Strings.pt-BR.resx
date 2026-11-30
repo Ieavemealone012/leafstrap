@@ -318,7 +318,7 @@
 	<data name="Menu.Help.DiscordRichPresenceNotWorking">
 		<value>
 			[Presença do Discord quebrada]
-			(https://github.com/bloxstraplabs/bloxstrap/wiki/Discord-Rich-Presence-does-not-work)
+			(https://corestrap.app/wiki/help/discord-rich-presence-not-working/)
 		</value>
 	</data>
 	<data name="Menu.Help.SetupFailed">
@@ -339,19 +339,19 @@
 	<data name="Menu.Help.ServerInformation">
 		<value>
 			[Informações do servidor]
-			(https://github.com/bloxstraplabs/bloxstrap/wiki/What-is-activity-tracking%3F#server-information-viewing)
+			(https://corestrap.app/wiki/features/activity-tracking/#server-information-viewing)
 		</value>
 	</data>
 	<data name="Menu.Help.GameHistory">
 		<value>
 			[Histórico do jogo]
-			(https://github.com/bloxstraplabs/bloxstrap/wiki/What-is-activity-tracking%3F#game-history-viewing)
+			(https://corestrap.app/wiki/features/activity-tracking/#game-history-viewing)
 		</value>
 	</data>
 	<data name="Menu.Help.DiscordRichPresence">
 		<value>
 			[Presença do Discord]
-			(https://github.com/bloxstraplabs/bloxstrap/wiki/What-is-activity-tracking%3F#discord-rich-presence)
+			(https://corestrap.app/wiki/features/discord-rich-presence/)
 		</value>
 	</data>
 	<data name="Menu.Help.MessageLogsAndPlayerLogs">
@@ -532,11 +532,11 @@
 		<value>Copiar conteudo do log</value>
 	</data>
 	<data name="Dialog.Exception.Info.1">
-		<value>Ocorreu uma exceção durante a execução de Leafstrap/Bloxstrap</value>
+		<value>Ocorreu uma exceção durante a execução de Leafstrap/Corestrap</value>
 	</data>
 	<data name="Dialog.Exception.Info.2">
 		<value>
-			Verifique a [Bloxstrap Wiki] ({0}) primeiro para ver se esse problema ja foi resolvido.
+			Verifique a [Corestrap Wiki] ({0}) primeiro para ver se esse problema ja foi resolvido.
 
 			Se não, então por favor reporte essa exceção atraves de um [Problema de GitHub] ({1}), juntamente com uma copia do arquivo log que foi criado.
 		</value>
@@ -857,7 +857,7 @@
 		<value>Code</value>
 	</data>
 	<data name="Menu.About.Contributors.Description">
-		<value>These are all of the people who have made notable contributions to Leafstrap and Bloxstrap, shaping them into what they are today.</value>
+		<value>These are all of the people who have made notable contributions to Leafstrap and Corestrap, shaping them into what they are today.</value>
 	</data>
 	<data name="Menu.About.Contributors.Contributors">
 		<value>Contributors</value>
@@ -866,7 +866,7 @@
 		<value>Inspirations</value>
 	</data>
 	<data name="Menu.About.Description">
-		<value>A Fishstrap/Bloxstrap Fork.</value>
+		<value>A Fishstrap/Corestrap Fork.</value>
 	</data>
 	<data name="Menu.About.DiscordServer">
 		<value>Discord Server</value>
@@ -946,7 +946,7 @@
 	<data name="Menu.Appearance.Launcher.Description">
 		<value>
 			Choose a launch screen style. Note: Dark theme isn’t supported for Legacy or Vista.
-			For more custom launchers, visit the official Bloxstrap Discord server.
+			For more custom launchers, visit the official Corestrap Discord server.
 		</value>
 	</data>
 	<data name="Menu.Appearance.Launcher.Title">
@@ -1030,10 +1030,10 @@
 	<data name="Menu.Bootstrapper.Cleaner.Logs.Description">
 		<value>Old log files will be deleted.</value>
 	</data>
-	<data name="Menu.Bootstrapper.Cleaner.IncludeBloxstrap.Title">
+	<data name="Menu.Bootstrapper.Cleaner.IncludeLeafstrap.Title">
 		<value>Leafstrap logs</value>
 	</data>
-	<data name="Menu.Bootstrapper.Cleaner.IncludeBloxstrap.Description">
+	<data name="Menu.Bootstrapper.Cleaner.IncludeLeafstrap.Description">
 		<value>Leafstrap logs will be deleted.</value>
 	</data>
 	<data name="Menu.FastFlagEditor.BannerText">
@@ -1791,9 +1791,9 @@
 	</data>
 	<data name="Dialog.Exception.Info.2.Alt">
 		<value>
-			Check the [Bloxstrap Wiki]({0}) first to see if this problem has already been addressed with a fix.
+			Check the [Corestrap Wiki]({0}) first to see if this problem has already been addressed with a fix.
 
-			If not, then please report this exception to the maintainers of this fork. Do NOT report this to Bloxstrap's GitHub issues, as this is an unoffical build.
+			If not, then please report this exception to the maintainers of this fork. Do NOT report this to Corestrap's GitHub issues, as this is an unoffical build.
 		</value>
 	</data>
 	<data name="Installer.Install.Shortcuts.Description">
@@ -2265,13 +2265,13 @@
 	</data>
 	<data name="Installer.FailedToImportSettings">
 		<value>
-			Failed to import Bloxstrap settings.
+			Failed to import Corestrap settings.
 
 			{0}
 		</value>
 	</data>
 	<data name="Installer.ImportSettings">
-		<value>Import settings from Bloxstrap</value>
+		<value>Import settings from Corestrap</value>
 	</data>
 	<data name="Bootstrapper.Dialog.AnselDisabled">
 		<value>
@@ -2279,7 +2279,7 @@
 			You can no longer use Bloxshade with Leafstrap.
 		</value>
 	</data>
-	<data name="Bootstrapper.Status.UpgradingBloxstrap">
+	<data name="Bootstrapper.Status.UpgradingLeafstrap">
 		<value>Getting the latest Leafstrap...</value>
 	</data>
 	<data name="Menu.Froststrap.Description">
@@ -2490,7 +2490,7 @@
 		<value>Choose the format for copying JSON.</value>
 	</data>
 	<data name="Installer.InstallationNotFound">
-		<value>Bloxstrap installation was not found.</value>
+		<value>Leafstrap installation was not found.</value>
 	</data>
 	<data name="Menu.FastFlags.Presets.WhiteSky.Description">
 		<value>Can make the whole screen white if the game has no default sky. Note: this uses gray sky flag.</value>
