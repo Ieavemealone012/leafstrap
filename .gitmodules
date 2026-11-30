@@ -1,12 +1,12 @@
 [submodule "ColorPicker"]
 	path = ColorPicker
-	url = https://github.com/Froststrap/ColorPicker
+	url = https://github.com/Ieavemealone012/leafstrap.git
 [submodule "FluentAvalonia"]
 	path = FluentAvalonia
-	url = https://github.com/Froststrap/FluentAvalonia.git
+	url = https://github.com/Ieavemealone012/leafstrap.git
 [submodule "LucideAvalonia"]
 	path = LucideAvalonia
-	url = https://github.com/Froststrap/LucideAvalonia.git
+	url = https://github.com/Ieavemealone012/leafstrap.git
 [submodule "backend/virtualdisplay"]
 	path = backend/virtualdisplay
-	url = https://github.com/Froststrap/virtualdisplay
+	url = https://github.com/Ieavemealone012/leafstrap.git
