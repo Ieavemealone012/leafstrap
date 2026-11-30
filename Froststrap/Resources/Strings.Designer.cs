@@ -2406,7 +2406,7 @@ namespace Froststrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Bloxstrap.
+        ///   Looks up a localized string similar to Corestrap.
         /// </summary>
         public static string Enums_BootstrapperIcon_IconFroststrapClassic {
             get {

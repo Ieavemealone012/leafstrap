@@ -2774,7 +2774,7 @@ Do you want to install the plugin?</value>
     <value>Early 2015</value>
   </data>
   <data name="Enums.BootstrapperIcon.IconFroststrapClassic" xml:space="preserve">
-    <value>Bloxstrap</value>
+    <value>Corestrap</value>
   </data>
   <data name="Enums.CycleFrequency.EveryLaunch" xml:space="preserve">
     <value>Every Launch</value>

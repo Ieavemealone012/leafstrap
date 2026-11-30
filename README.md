@@ -43,6 +43,6 @@ Creating a tag such as `v1.0.5` also creates a draft GitHub release containing b
 
 ## Credits and licensing
 
-Leafstrap's cross-platform foundation is based on [Froststrap](https://github.com/Froststrap/Froststrap), which is derived from [Fishstrap](https://github.com/fishstrap/fishstrap) and [Bloxstrap](https://github.com/bloxstraplabs/bloxstrap). Their contributors made the macOS backend and much of the feature set possible.
+Leafstrap's cross-platform foundation is based on [Froststrap](https://github.com/Froststrap/Froststrap), which is derived from [Fishstrap](https://github.com/fishstrap/fishstrap) and [Corestrap](https://github.com/selvoxel/corestrap). Their contributors made the macOS and Linux backend and much of the feature set possible.
 
 Leafstrap remains licensed under the [Mozilla Public License 2.0](./LICENSE). Source notices and upstream attribution are intentionally preserved.

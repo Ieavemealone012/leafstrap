@@ -1,4 +1,4 @@
-﻿// SPDX-FileCopyrightText: 2026 Froststrap
+// SPDX-FileCopyrightText: 2026 Froststrap
 //
 // SPDX-License-Identifier: MPL-2.0
 
@@ -10,7 +10,7 @@ namespace Froststrap.Utility
         {
             foreach (var drive in DriveInfo.GetDrives())
             {
-                // https://github.com/Bloxstraplabs/Bloxstrap/issues/1648#issuecomment-2192571030
+                // https://github.com/selvoxel/corestrap/issues/1648#issuecomment-2192571030
                 if (path.StartsWith(drive.Name, StringComparison.OrdinalIgnoreCase))
                     return drive.AvailableFreeSpace;
             }

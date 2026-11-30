@@ -23,10 +23,10 @@ SPDX-License-Identifier: MPL-2.0
 
             <UniformGrid Columns="3">
                 <ui:CardAction Margin="4" Icon="Copyright"
-                               Header="Bloxstrap"
+                               Header="Corestrap"
                                Description="{x:Static resources:Strings.Menu_About_Licenses_MIT}"
                                Command="{x:Static models:GlobalViewModel.OpenWebpageCommand}"
-                               CommandParameter="https://github.com/bloxstraplabs/bloxstrap" />
+                               CommandParameter="https://github.com/selvoxel/corestrap" />
 
                 <ui:CardAction Margin="4" Icon="Copyright"
                                Header="Fishstrap"

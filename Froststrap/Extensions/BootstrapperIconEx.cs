@@ -68,7 +68,7 @@ namespace Froststrap.Extensions
                 BootstrapperIcon.Icon2019 => LoadFromResource("Icon2019"),
                 BootstrapperIcon.Icon2022 => LoadFromResource("Icon2022"),
                 BootstrapperIcon.Icon2025 => LoadFromResource("Icon2025"),
-                BootstrapperIcon.IconFroststrapClassic => LoadFromResource("IconFroststrapClassic"),
+                BootstrapperIcon.IconFroststrapClassic => LoadFromResource("IconCorestrap"),
                 _ => LoadFromResource("IconFroststrap")
             };
 

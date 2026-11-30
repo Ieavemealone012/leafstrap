@@ -20,9 +20,9 @@ SPDX-License-Identifier: MPL-2.0
     <ScrollViewer>
         <StackPanel Margin="14">
             <controls:OptionControl
-                Description="{Binding Source={x:Static resources:Strings.Menu_Shortcuts_ExtractIcons_Description}, Converter={StaticResource StringFormatConverter}, ConverterParameter='https://bloxstraplabs.com/wiki/info/using-roblox-icons-for-shortcuts/'}"
+                Description="{Binding Source={x:Static resources:Strings.Menu_Shortcuts_ExtractIcons_Description}, Converter={StaticResource StringFormatConverter}, ConverterParameter='https://corestrap.app/wiki/info/using-roblox-icons-for-shortcuts/'}"
                 Header="{x:Static resources:Strings.Menu_Shortcuts_ExtractIcons_Title}"
-                HelpLink="https://bloxstraplabs.com/wiki/info/using-roblox-icons-for-shortcuts/">
+                HelpLink="https://corestrap.app/wiki/info/using-roblox-icons-for-shortcuts/">
                 <ToggleSwitch IsChecked="{Binding ExtractIconsTask.NewState, Mode=TwoWay}" />
             </controls:OptionControl>
 

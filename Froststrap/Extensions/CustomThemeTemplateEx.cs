@@ -1,4 +1,4 @@
-﻿// SPDX-FileCopyrightText: 2026 Froststrap
+// SPDX-FileCopyrightText: 2026 Froststrap
 //
 // SPDX-License-Identifier: MPL-2.0
 
@@ -6,7 +6,7 @@ namespace Froststrap.Extensions
 {
     static class CustomThemeTemplateEx
     {
-        const string EXAMPLES_URL = "https://github.com/Bloxstraplabs/custom-bootstrapper-examples";
+        const string EXAMPLES_URL = "https://github.com/selvoxel/custom-bootstrapper-examples";
 
         public static string GetFileName(this CustomThemeTemplate template)
         {

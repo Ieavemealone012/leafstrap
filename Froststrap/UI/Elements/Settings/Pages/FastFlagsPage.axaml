@@ -119,7 +119,7 @@ SPDX-License-Identifier: MPL-2.0
             <controls:OptionControl
                 Header="{x:Static resources:Strings.Menu_FastFlags_Presets_FixDisplayScaling_Title}"
                 Description="{x:Static resources:Strings.Menu_FastFlags_Presets_FixDisplayScaling_Description}"
-                HelpLink="https://bloxstraplabs.com/wiki/features/engine-settings/#preserving-rendering-quality">
+                HelpLink="https://corestrap.app/wiki/features/engine-settings/#preserving-rendering-quality">
                 <ToggleSwitch IsChecked="{Binding FixDisplayScaling, Mode=TwoWay}" />
             </controls:OptionControl>
 
