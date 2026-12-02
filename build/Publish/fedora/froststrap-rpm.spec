@@ -1,5 +1,5 @@
 Name:           leafstrap
-Version:        %{?leafstrap_version}%{!?leafstrap_version:1.0.9}
+Version:        %{?leafstrap_version}%{!?leafstrap_version:1.0.8~beta.2}
 Release:        1%{?dist}
 Summary:        %description
 
