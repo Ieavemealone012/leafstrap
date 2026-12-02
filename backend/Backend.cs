@@ -68,13 +68,83 @@ internal partial class InternalNativeNotify
     public static partial int RequestPermission();    
 }
 
-/// A native notifier
-public class NativeNotify
+public enum NativeBackendStatus
 {
+    Uninitialized,
+    Available,
+    Unavailable,
+    Incompatible
+}
+
+/// A native notifier. Notification support is optional and must never prevent
+/// the application from starting when its platform library is unavailable.
+public static class NativeNotify
+{
+    private static readonly object StatusLock = new();
+    private static NativeBackendStatus _status = NativeBackendStatus.Uninitialized;
+    private static Exception? _lastError;
+
+    public static NativeBackendStatus Status
+    {
+        get
+        {
+            lock (StatusLock)
+                return _status;
+        }
+    }
+
+    public static Exception? LastError
+    {
+        get
+        {
+            lock (StatusLock)
+                return _lastError;
+        }
+    }
+
+    public static bool TryInitialize(out Exception? error)
+    {
+        lock (StatusLock)
+        {
+            if (_status == NativeBackendStatus.Available)
+            {
+                error = null;
+                return true;
+            }
+
+            if (_status is NativeBackendStatus.Unavailable or NativeBackendStatus.Incompatible)
+            {
+                error = _lastError;
+                return false;
+            }
+
+            try
+            {
+                InternalNativeNotify.RequestPermission();
+                InternalNativeNotify.SetApplication("io.github.ieavemealone012.leafstrap");
+                _status = NativeBackendStatus.Available;
+                _lastError = null;
+                error = null;
+                return true;
+            }
+            catch (DllNotFoundException ex)
+            {
+                return SetFailure(NativeBackendStatus.Unavailable, ex, out error);
+            }
+            catch (EntryPointNotFoundException ex)
+            {
+                return SetFailure(NativeBackendStatus.Incompatible, ex, out error);
+            }
+            catch (BadImageFormatException ex)
+            {
+                return SetFailure(NativeBackendStatus.Incompatible, ex, out error);
+            }
+        }
+    }
+
     public static void InitRing()
     {
-        InternalNativeNotify.RequestPermission();
-        InternalNativeNotify.SetApplication("io.github.ieavemealone012.leafstrap");
+        TryInitialize(out _);
     }
 
     public static void SendMessage(
@@ -83,9 +153,47 @@ public class NativeNotify
         int duration = 5
     )
     {
+        if (Status != NativeBackendStatus.Available)
+            return;
+
         Task.Run(() =>
         {
-            InternalNativeNotify.SendMessage(title, description, duration);
+            try
+            {
+                InternalNativeNotify.SendMessage(title, description, duration);
+            }
+            catch (DllNotFoundException ex)
+            {
+                RecordFailure(NativeBackendStatus.Unavailable, ex);
+            }
+            catch (EntryPointNotFoundException ex)
+            {
+                RecordFailure(NativeBackendStatus.Incompatible, ex);
+            }
+            catch (BadImageFormatException ex)
+            {
+                RecordFailure(NativeBackendStatus.Incompatible, ex);
+            }
         });
+    }
+
+    private static bool SetFailure(
+        NativeBackendStatus status,
+        Exception exception,
+        out Exception? error)
+    {
+        _status = status;
+        _lastError = exception;
+        error = exception;
+        return false;
+    }
+
+    private static void RecordFailure(NativeBackendStatus status, Exception exception)
+    {
+        lock (StatusLock)
+        {
+            _status = status;
+            _lastError = exception;
+        }
     }
 }

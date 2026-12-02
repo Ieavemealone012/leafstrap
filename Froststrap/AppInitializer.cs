@@ -5,32 +5,34 @@
 using System.Reflection;
 using System.Runtime.InteropServices;
 using Froststrap;
+using Froststrap.Backend;
 
 internal static class AppInitializer
 {
     public static void InitializeNativeResolvers()
     {
-        if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
+        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
         {
             App.Logger.Debug("Initializing Dll Native Resolvers");
             NativeLibrary.SetDllImportResolver(
-                Assembly.GetExecutingAssembly(),
-                ResolveBundleFramework
+                typeof(NativeNotify).Assembly,
+                ResolveNativeLibrary
             );
         }
     }
 
-    private static IntPtr ResolveBundleFramework(
+    private static IntPtr ResolveNativeLibrary(
         string libraryName,
         Assembly assembly,
         DllImportSearchPath? searchPath)
     {
         string baseDir = AppContext.BaseDirectory;
+        string extension = RuntimeInformation.IsOSPlatform(OSPlatform.OSX) ? ".dylib" : ".so";
 
         string fileName = libraryName;
-        if (!fileName.EndsWith(".dylib", StringComparison.OrdinalIgnoreCase))
+        if (!fileName.EndsWith(extension, StringComparison.OrdinalIgnoreCase))
         {
-            fileName = $"lib{libraryName}.dylib";
+            fileName = $"lib{libraryName}{extension}";
         }
 
         string[] candidatePaths =

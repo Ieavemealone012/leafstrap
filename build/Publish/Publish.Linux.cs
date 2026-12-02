@@ -52,10 +52,33 @@ public partial class Build : FalloutBuild
             throw new FileNotFoundException("The published Leafstrap Linux executable was not produced.", executable);
 
         File.Copy(executable, appDir / "usr" / "bin" / "Leafstrap", overwrite: true);
+
+        string rustProfile = string.Equals(
+            Configuration,
+            "Release",
+            StringComparison.OrdinalIgnoreCase)
+                ? "release"
+                : "debug";
+
+        AbsolutePath publishedBackend = publishDir / "librbackend.so";
+        AbsolutePath cargoBackend = GitRoot / "target" / rustProfile / "librbackend.so";
+        AbsolutePath nativeBackend = File.Exists(publishedBackend) ? publishedBackend : cargoBackend;
+
+        if (!File.Exists(nativeBackend))
+        {
+            throw new FileNotFoundException(
+                "The Leafstrap Linux native backend was not produced. Packaging cannot continue.",
+                nativeBackend);
+        }
+
+        AbsolutePath packagedBackend = appDir / "usr" / "bin" / "librbackend.so";
+        File.Copy(nativeBackend, packagedBackend, overwrite: true);
+        Log.Information("Included Linux native backend from {Source}", nativeBackend);
+
         File.Copy(icon, appDir / "leafstrap.png", overwrite: true);
         File.Copy(icon, appDir / "usr" / "share" / "icons" / "hicolor" / "512x512" / "apps" / "leafstrap.png", overwrite: true);
 
-        RunProcess("chmod", $"+x \"{appDir / "usr" / "bin" / "Leafstrap"}\"");
+        RunProcess("chmod", $"755 \"{appDir / "usr" / "bin" / "Leafstrap"}\" \"{packagedBackend}\"");
 
         var desktopEntry = $"""
             [Desktop Entry]
@@ -82,6 +105,7 @@ public partial class Build : FalloutBuild
             if [ -n "$APPIMAGE" ]; then
                 export LEAFSTRAP_APPIMAGE="$APPIMAGE"
             fi
+            export LD_LIBRARY_PATH="$HERE/usr/bin${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
             exec "$HERE/usr/bin/Leafstrap" "$@"
             """;
 

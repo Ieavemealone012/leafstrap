@@ -1,5 +1,5 @@
 Name:           leafstrap
-Version:        %{?leafstrap_version}%{!?leafstrap_version:1.0.8}
+Version:        %{?leafstrap_version}%{!?leafstrap_version:1.0.9}
 Release:        1%{?dist}
 Summary:        %description
 
@@ -25,6 +25,7 @@ cp -a %{_leafstrap_appdir}/usr %{buildroot}/
 
 %files
 /usr/bin/Leafstrap
+/usr/bin/librbackend.so
 /usr/share/applications/Leafstrap.desktop
 /usr/share/icons/hicolor/512x512/apps/leafstrap.png
 

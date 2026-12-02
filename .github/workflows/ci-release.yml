@@ -115,17 +115,50 @@ jobs:
       - name: Publish application for Linux
         run: dotnet publish Froststrap/Froststrap.csproj -c Release -r linux-x64 -o .build/publish -p:PublishProfile=Publish-linux-x64 --no-restore --nologo
 
+      - name: Verify Rust native backend
+        run: |
+          test -s target/release/librbackend.so
+          file target/release/librbackend.so
+          dependencies="$(ldd target/release/librbackend.so)"
+          echo "$dependencies"
+          if echo "$dependencies" | grep -q "not found"; then
+            echo "::error::Rust backend has unresolved dependencies"
+            exit 1
+          fi
+
       - name: Install packaging tools
         run: sudo apt-get update && sudo apt-get install -y rpm
 
       - name: Build Linux packages
         run: dotnet run --project build -- Publish --configuration Release
 
-      - name: Verify Linux packages
+      - name: Verify Linux package payloads
         run: |
           test -s .build/publish/Leafstrap-linux-x64.AppImage
           test -s .build/publish/Leafstrap-linux-x64.deb
           test -s .build/publish/Leafstrap-linux-x64.rpm
+
+          cd .build/publish
+          chmod +x Leafstrap-linux-x64.AppImage
+          ./Leafstrap-linux-x64.AppImage --appimage-extract
+
+          test -x squashfs-root/usr/bin/Leafstrap
+          test -s squashfs-root/usr/bin/librbackend.so
+          file squashfs-root/usr/bin/librbackend.so
+          dependencies="$(ldd squashfs-root/usr/bin/librbackend.so)"
+          echo "$dependencies"
+          if echo "$dependencies" | grep -q "not found"; then
+            echo "::error::Packaged Rust backend has unresolved dependencies"
+            exit 1
+          fi
+
+          dpkg-deb -c Leafstrap-linux-x64.deb > deb-files.txt
+          grep -q "usr/bin/librbackend.so" deb-files.txt
+
+          rpm -qpl Leafstrap-linux-x64.rpm > rpm-files.txt
+          grep -q "usr/bin/librbackend.so" rpm-files.txt
+
+          rm -rf squashfs-root
 
       - uses: actions/upload-artifact@v7
         with:

@@ -19,6 +19,12 @@ jobs:
         uses: negrutiu/nsis-install@v2
       - name: Build and package
         run: dotnet publish Froststrap/Froststrap.csproj -c Release -r win-x64 -o .build/msbuild -p:PublishProfile=Publish-windows-x64 --no-restore --nologo
+      - name: Verify native backend
+        shell: pwsh
+        run: |
+          if (-not (Test-Path -LiteralPath "target/release/rbackend.dll" -PathType Leaf)) {
+            throw "Rust native backend was not produced"
+          }
       - uses: actions/upload-artifact@v7
         with:
           name: leafstrap-release-win-x64-${{ github.sha }}
@@ -40,6 +46,8 @@ jobs:
         run: dotnet restore Froststrap/Froststrap.csproj -r osx-arm64 --nologo
       - name: Publish
         run: dotnet publish Froststrap/Froststrap.csproj -c Release -r osx-arm64 -o .build/msbuild -p:PublishProfile=Publish-osx-arm64 --no-restore --nologo
+      - name: Verify native backend
+        run: test -s target/release/librbackend.dylib
       - uses: actions/upload-artifact@v6
         with:
           name: leafstrap-debug-macos-arm64-${{ github.sha }}
@@ -61,6 +69,8 @@ jobs:
         run: dotnet restore Froststrap/Froststrap.csproj -r linux-x64 --nologo
       - name: Publish
         run: dotnet publish Froststrap/Froststrap.csproj -c Release -r linux-x64 -o .build/msbuild -p:PublishProfile=Publish-linux-x64 --no-restore --nologo
+      - name: Verify native backend
+        run: test -s target/release/librbackend.so
       - uses: actions/upload-artifact@v6
         with:
           name: leafstrap-debug-linux-x64-${{ github.sha }}

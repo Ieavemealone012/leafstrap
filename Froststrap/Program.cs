@@ -40,8 +40,16 @@ sealed class Program
         try
         {
             Logger.Debug($"Log file: {Logging.FileLocation}");
-            NativeNotify.InitRing();
             AppInitializer.InitializeNativeResolvers();
+
+            if (!NativeNotify.TryInitialize(out Exception? nativeBackendError))
+            {
+                Logger.Warn(
+                    nativeBackendError,
+                    "Native notification backend is unavailable ({Status}); continuing without native notifications",
+                    NativeNotify.Status);
+            }
+
             BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
         }
         catch (Exception ex)

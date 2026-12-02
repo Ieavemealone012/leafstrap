@@ -34,6 +34,7 @@
   <ItemGroup>
     <Content Include="$(NativeLibSourcePath)" Link="$(NativeLibFileName)">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <Visible>false</Visible>
     </Content>
   </ItemGroup>
