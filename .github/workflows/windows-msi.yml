@@ -1,0 +1,56 @@
+name: Package tagged Windows build as MSI
+on:
+  workflow_dispatch:
+    inputs:
+      build_run:
+        description: Successful Windows release workflow run ID for the tag
+        required: true
+      tag:
+        description: Stable release tag
+        required: true
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  package:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.tag }}
+      - name: Verify tagged release build
+        id: source
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          RUN_ID: ${{ inputs.build_run }}
+        run: |
+          if ($env:TAG -notmatch '^v[0-9]+\.[0-9]+\.[0-9]+$' -or $env:RUN_ID -notmatch '^[0-9]+$') { throw 'Expected a stable tag and numeric run ID' }
+          $sha = git rev-parse HEAD
+          $run = gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/$env:RUN_ID" | ConvertFrom-Json
+          if ($run.head_sha -ne $sha -or $run.head_branch -ne $env:TAG -or $run.conclusion -ne 'success' -or $run.path -ne '.github/workflows/ci-release.yml') { throw 'Run does not match the tagged release build' }
+          "sha=$sha" >> $env:GITHUB_OUTPUT
+      - uses: actions/download-artifact@v7
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.build_run }}
+          name: Leafstrap (Release) (${{ steps.source.outputs.sha }})
+          path: payload
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build MSI from released executable
+        shell: pwsh
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          $version = $env:TAG.Substring(1)
+          dotnet build installer/LeafstrapInstaller.wixproj -c Release -p:InstallerPlatform=x64 "-p:AppVersion=$version" "-p:PublishDir=$PWD/payload"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Leafstrap-windows-x64-msi
+          path: installer/bin/**/Leafstrap-windows-x64.msi
+          if-no-files-found: error
