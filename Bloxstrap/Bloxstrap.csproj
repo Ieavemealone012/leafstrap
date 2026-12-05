@@ -64,6 +64,7 @@
     <EmbeddedResource Include="UI\Style\Editor-Theme-Froststrap.xshd" />
     <EmbeddedResource Include="UI\Style\Editor-Theme-Green.xshd" />
     <EmbeddedResource Include="UI\Style\Editor-Theme-Halloween.xshd" />
+    <EmbeddedResource Include="UI\Style\Editor-Theme-Christmas.xshd" />
     <EmbeddedResource Include="UI\Style\Editor-Theme-Light.xshd" />
     <EmbeddedResource Include="UI\Style\Editor-Theme-Orange.xshd" />
     <EmbeddedResource Include="UI\Style\Editor-Theme-Pink.xshd" />

@@ -239,7 +239,7 @@ namespace Bloxstrap.UI.Elements.Settings
 
         private void UpdateHalloweenOverlay()
         {
-            bool enabled = App.Settings.Prop.Theme.GetFinal() == Enums.Theme.Halloween;
+            bool enabled = App.Settings.Prop.Theme.GetFinal() is Enums.Theme.Halloween or Enums.Theme.Christmas;
             HalloweenOverlay.Visibility = enabled ? Visibility.Visible : Visibility.Collapsed;
 
             if (!enabled)
@@ -276,6 +276,21 @@ namespace Bloxstrap.UI.Elements.Settings
 
         private void SpawnHalloweenVector(bool initialPlacement)
         {
+            if (App.Settings.Prop.Theme.GetFinal() == Enums.Theme.Christmas)
+            {
+                var flake = new TextBlock
+                {
+                    Text = "❄", FontSize = _halloweenRandom.Next(10, 22),
+                    Foreground = Brushes.White, Opacity = 0.45, IsHitTestVisible = false
+                };
+                double snowY = initialPlacement ? _halloweenRandom.NextDouble() * ActualHeight : -22;
+                Canvas.SetLeft(flake, _halloweenRandom.NextDouble() * ActualWidth);
+                HalloweenOverlay.Children.Add(flake);
+                var fall = new DoubleAnimation(snowY, ActualHeight + 22, TimeSpan.FromSeconds((ActualHeight + 22 - snowY) / 26));
+                fall.Completed += (_, _) => HalloweenOverlay.Children.Remove(flake);
+                flake.BeginAnimation(Canvas.TopProperty, fall);
+                return;
+            }
             bool isGhost = _halloweenRandom.NextDouble() < 0.32;
             FrameworkElement vector = isGhost ? CreateGhostVector() : CreateBatVector();
 

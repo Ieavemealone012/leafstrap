@@ -19,6 +19,8 @@
         [EnumName(FromTranslation = "Common.Custom")]
         Custom,
         [EnumName(StaticName = "Haunted Leaf (Halloween)")]
-        Halloween
+        Halloween,
+        [EnumName(StaticName = "Evergreen (Christmas)")]
+        Christmas
     }
 }

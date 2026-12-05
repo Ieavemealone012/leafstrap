@@ -1,0 +1,47 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Evergreen, cranberry and candlelight. -->
+    <Color x:Key="SystemAccentColor">#BF3648</Color>
+    <Color x:Key="SystemAccentColorPrimary">#F5C971</Color>
+    <Color x:Key="SystemAccentColorSecondary">#FAD590</Color>
+    <Color x:Key="SystemAccentColorTertiary">#FFE7AF</Color>
+
+    <SolidColorBrush x:Key="SystemAccentColorBrush" Color="#BF3648" />
+    <SolidColorBrush x:Key="SystemAccentColorPrimaryBrush" Color="#F5C971" />
+    <SolidColorBrush x:Key="SystemAccentColorSecondaryBrush" Color="#FAD590" />
+    <SolidColorBrush x:Key="SystemAccentColorTertiaryBrush" Color="#FFE7AF" />
+    <SolidColorBrush x:Key="AccentTextFillColorPrimaryBrush" Color="#FAD590" />
+    <SolidColorBrush x:Key="AccentTextFillColorSecondaryBrush" Color="#FFE7AF" />
+    <SolidColorBrush x:Key="AccentTextFillColorTertiaryBrush" Color="#F5C971" />
+    <SolidColorBrush x:Key="AccentFillColorSelectedTextBackgroundBrush" Color="#BF3648" />
+    <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#F5C971" />
+    <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#D7AE59" />
+    <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#B38A43" />
+    <SolidColorBrush x:Key="SystemFillColorAttentionBrush" Color="#F5C971" />
+
+    <SolidColorBrush x:Key="ClassicHeaderBackground" Color="#173C32" />
+    <SolidColorBrush x:Key="ClassicNavigationBackground" Color="#102A24" />
+    <SolidColorBrush x:Key="ClassicFooterBackground" Color="#14362C" />
+
+    <SolidColorBrush x:Key="NewTextEditorBackground" Color="#0B201A" />
+    <SolidColorBrush x:Key="NewTextEditorForeground" Color="#FFF8EA" />
+    <SolidColorBrush x:Key="NewTextEditorLink" Color="#FAD590" />
+    <SolidColorBrush x:Key="PrimaryBackgroundColor" Color="#CC17372D" />
+    <SolidColorBrush x:Key="NormalDarkAndLightBackground" Color="#B317372D" />
+    <Color x:Key="ControlFillColorDefault">#24245544</Color>
+    <Color x:Key="CardBackgroundFillColorDefault">#C016392F</Color>
+    <Color x:Key="CardBackgroundFillColorSecondary">#B3142D25</Color>
+
+    <LinearGradientBrush x:Key="ApplicationBackground" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0.0" Color="#0B241C" />
+        <GradientStop Offset="0.55" Color="#153F31" />
+        <GradientStop Offset="1.0" Color="#572638" />
+    </LinearGradientBrush>
+
+    <Style x:Key="SquareProgressBarStyle" TargetType="ProgressBar" BasedOn="{StaticResource {x:Type ProgressBar}}">
+        <Setter Property="Foreground" Value="#F5C971" />
+        <Setter Property="Background" Value="#152F26" />
+        <Setter Property="BorderBrush" Value="#876945" />
+        <Setter Property="BorderThickness" Value="1" />
+    </Style>
+</ResourceDictionary>
