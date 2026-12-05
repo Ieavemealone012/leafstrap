@@ -107,6 +107,7 @@ namespace Froststrap.Models.Persistable
         // Linux Settings page
         public bool EnableWebView2 { get; set; } = true;
         public bool UseMacStudioOnLinux { get; set; }
+        public bool StudSharedDesktop { get; set; }
         public string LinuxGraphicsAdapterId { get; set; } = "";
         public string? StudioVirtualDesktop { get; set; } = string.Empty;
         public string? StudioLauncher { get; set; } = string.Empty;

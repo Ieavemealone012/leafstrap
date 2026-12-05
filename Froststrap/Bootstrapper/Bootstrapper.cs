@@ -998,10 +998,7 @@ internal partial class Bootstrapper : IDisposable
         {
             string launch = _launchCommandLine.Trim();
 
-            if (launch.Length == 0 && !IsStudioLaunch)
-                launch = "roblox-player:";
-
-            if (launch.Length == 0)
+            if (launch.Length == 0 || (!IsStudioLaunch && launch.Equals("roblox-player:", StringComparison.OrdinalIgnoreCase)))
             {
                 launchArguments = $"-n \"{expectedPath}\"";
             }
@@ -1019,10 +1016,10 @@ internal partial class Bootstrapper : IDisposable
 
         var startInfo = new ProcessStartInfo()
         {
-            FileName = OperatingSystem.IsMacOS() ? "open" : expectedPath,
+            FileName = OperatingSystem.IsMacOS() ? "/usr/bin/open" : expectedPath,
             Arguments = launchArguments,
             WorkingDirectory = AppData.Directory,
-            UseShellExecute = OperatingSystem.IsMacOS()
+            UseShellExecute = false
         };
 
         if (_launchMode == LaunchMode.Player && ShouldRunAsAdmin())
@@ -1032,7 +1029,10 @@ internal partial class Bootstrapper : IDisposable
         }
         else if (_launchMode == LaunchMode.StudioAuth)
         {
-            Process.Start(startInfo);
+            if (OperatingSystem.IsMacOS())
+                await OpenMacBundleAsync(startInfo);
+            else
+                Process.Start(startInfo);
             return;
         }
 
@@ -1049,23 +1049,16 @@ internal partial class Bootstrapper : IDisposable
         // v2.2.0 - byfron will trip if we keep a process handle open for over a minute, so we're doing this now
         try
         {
-            using var process = Process.Start(startInfo)!;
-
-            if (OperatingSystem.IsMacOS() && startInfo.FileName == "open")
+            if (OperatingSystem.IsMacOS())
             {
-                _appPid = await GetRobloxProcessIdAsync(expectedName, TimeSpan.FromSeconds(5));
+                await OpenMacBundleAsync(startInfo);
+                _appPid = await GetRobloxProcessIdAsync(expectedName, TimeSpan.FromSeconds(15));
                 if (_appPid == 0)
-                {
-                    _appPid = process.Id;
-                    App.Logger.Warn("Could not locate Roblox process, falling back to open PID.");
-                }
-                else
-                {
-                    App.Logger.Info($"Detected Roblox process PID: {_appPid}");
-                }
+                    throw new InvalidOperationException($"macOS accepted the launch, but Leafstrap could not find {expectedName} running. Check ~/Library/Logs/Leafstrap/latest.log and ~/Library/Logs/Roblox/.");
             }
             else
             {
+                using var process = Process.Start(startInfo)!;
                 _appPid = process.Id;
             }
             if (App.Settings.Prop.LowerClientPriority && _appPid > 0)
@@ -1086,15 +1079,12 @@ internal partial class Bootstrapper : IDisposable
             // 1223 = ERROR_CANCELLED, gets thrown if a UAC prompt is cancelled
             return;
         }
-        catch (Exception)
+        catch (Exception) when (!OperatingSystem.IsMacOS())
         {
             // attempt a reinstall on next launch
             try
             {
-                if (OperatingSystem.IsMacOS())
-                    Directory.Delete(AppData.ExecutablePath, true);
-                else
-                    File.Delete(AppData.ExecutablePath);
+                File.Delete(AppData.ExecutablePath);
             }
             catch (Exception cleanupEx)
             {
@@ -1122,6 +1112,19 @@ internal partial class Bootstrapper : IDisposable
 
         // allow for window to show, since the log is created pretty far beforehand
         await Task.Delay(1000);
+    }
+
+    private static async Task OpenMacBundleAsync(ProcessStartInfo startInfo)
+    {
+        // Launch URLs can contain authentication tickets. Keep them out of diagnostics.
+        startInfo.RedirectStandardError = true;
+        using var process = Process.Start(startInfo)
+            ?? throw new InvalidOperationException("Could not start macOS Launch Services.");
+        var drainErrors = process.StandardError.BaseStream.CopyToAsync(Stream.Null);
+        await process.WaitForExitAsync();
+        await drainErrors;
+        if (process.ExitCode != 0)
+            throw new InvalidOperationException($"macOS Launch Services could not open Roblox (exit {process.ExitCode}).");
     }
 
     private static void ApplyLinuxPriority(ProcessStartInfo startInfo)

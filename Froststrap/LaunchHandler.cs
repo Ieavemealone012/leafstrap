@@ -181,6 +181,8 @@ namespace Froststrap
             const string appId = "io.github.catpieleaf.Stud";
             var start = new ProcessStartInfo("flatpak") { UseShellExecute = false };
             start.ArgumentList.Add("run");
+            if (App.Settings.Prop.StudSharedDesktop)
+                start.ArgumentList.Add("--env=ROSEMARY_DESKTOP=fullscreen");
             string? file = App.LaunchSettings.StudioFile;
             if (file != null)
                 start.ArgumentList.Add("--file-forwarding");
