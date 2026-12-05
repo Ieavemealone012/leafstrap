@@ -155,7 +155,7 @@ internal class Updater
                 return false;
             }
 
-            App.Logger.Info("Update applied successfully");
+            App.Logger.Info("Update handed off to the installer");
             return true;
         }
         catch (Exception ex)
@@ -293,24 +293,30 @@ exit";
         }
     }
 
-    private static Task<bool> ApplyMacOSUpdate(string updatePath)
+    private static async Task<bool> ApplyMacOSUpdate(string updatePath)
     {
-        App.Logger.Info($"Applying macOS update: {updatePath}");
+        // Wait for Launch Services to accept the package before ending the
+        // bootstrapper. Installer handles authorization and installation.
+        var startInfo = new ProcessStartInfo("/usr/bin/open")
+        {
+            UseShellExecute = false,
+            RedirectStandardError = true,
+            ArgumentList = { "-b", "com.apple.installer", updatePath }
+        };
 
-        try
+        using var process = Process.Start(startInfo)
+            ?? throw new InvalidOperationException("Could not start macOS Installer.");
+        string error = await process.StandardError.ReadToEndAsync();
+        await process.WaitForExitAsync();
+
+        if (process.ExitCode != 0)
         {
-            // Launch the normal macOS Installer UI so authorization is handled
-            // by the operating system. A background `sudo installer` process
-            // cannot reliably request a password and would stall the update.
-            Utility.Threading.ShellExecute(updatePath);
-            App.Terminate();
-            return Task.FromResult(true);
+            App.Logger.Error($"macOS Installer could not open {updatePath} (exit {process.ExitCode}): {error.Trim()}");
+            return false;
         }
-        catch (Exception ex)
-        {
-            App.Logger.Error(ex, $"Failed to apply macOS update: {ex.Message}");
-            return Task.FromResult(false);
-        }
+
+        App.Logger.Info($"macOS Installer accepted {updatePath}");
+        return true;
     }
 
     public static async Task HandleUpgrade()
