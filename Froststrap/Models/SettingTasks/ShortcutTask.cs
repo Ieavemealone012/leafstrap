@@ -18,10 +18,19 @@ namespace Froststrap.Models.SettingTasks
             OriginalState = File.Exists(Shortcut.ResolvePath(_shortcutPath));
         }
 
+        public static ShortcutTask ForSettings(string name, string folder, string file, string arguments = "")
+        {
+            return App.PendingSettingTasks.TryGetValue($"Shortcut.{name}", out var pending) && pending is ShortcutTask task
+                ? task : new ShortcutTask(name, folder, file, arguments);
+        }
+
         public override void Execute()
         {
             if (NewState)
-                Shortcut.Create(Paths.Process, _exeFlags, _shortcutPath);
+            {
+                if (!Shortcut.Create(Paths.Process, _exeFlags, _shortcutPath))
+                    return;
+            }
             else
                 Shortcut.Delete(_shortcutPath);
 

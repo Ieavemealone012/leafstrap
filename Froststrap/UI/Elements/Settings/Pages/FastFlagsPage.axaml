@@ -141,6 +141,14 @@ SPDX-License-Identifier: MPL-2.0
 				</ComboBox>
             </controls:OptionControl>
 
+            <controls:OptionControl Header="Preferred graphics card"
+                                    Description="Choose the adapter for Player and Studio. Automatic uses the system preference.">
+                <ComboBox MinWidth="160" ItemsSource="{Binding GraphicsAdapters}"
+                          SelectedItem="{Binding SelectedGraphicsAdapter, Mode=TwoWay}"
+                          IsEnabled="{Binding CanSelectGraphicsAdapter}"
+                          DisplayMemberBinding="{Binding Name}" />
+            </controls:OptionControl>
+
             <controls:OptionControl
                 Header="{x:Static resources:Strings.Menu_FastFlags_Presets_OverrideGraphicQuality_Title}"
                 Description="{x:Static resources:Strings.Menu_FastFlags_Presets_OverrideGraphicQuality_Description}"

@@ -32,6 +32,8 @@ namespace Froststrap
 
         public LaunchMode RobloxLaunchMode { get; set; } = LaunchMode.None;
 
+        public string? StudioFile { get; private set; }
+
         public string RobloxLaunchArgs { get; set; } = "";
 
         /// <summary>
@@ -132,6 +134,7 @@ namespace Froststrap
                 {
                     App.Logger.Info("Got Roblox Studio file argument");
                     RobloxLaunchMode = LaunchMode.Studio;
+                    StudioFile = arg;
                     RobloxLaunchArgs = $"-task EditFile -localPlaceFile \"{arg}\"";
                     startIdx++;
                 }
@@ -293,6 +296,7 @@ namespace Froststrap
             else
             {
                 App.Logger.Info("Got Roblox Studio local place file");
+                StudioFile = data;
                 RobloxLaunchArgs = $"-task EditFile -localPlaceFile \"{data}\"";
             }
         }

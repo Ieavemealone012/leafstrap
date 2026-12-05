@@ -176,10 +176,61 @@ namespace Froststrap
             };
         }
 
+        private static async Task LaunchMacStudioOnLinux()
+        {
+            const string appId = "io.github.catpieleaf.Stud";
+            var start = new ProcessStartInfo("flatpak") { UseShellExecute = false };
+            start.ArgumentList.Add("run");
+            string? file = App.LaunchSettings.StudioFile;
+            if (file != null)
+                start.ArgumentList.Add("--file-forwarding");
+            start.ArgumentList.Add(appId);
+
+            try
+            {
+                if (file != null)
+                {
+                    if (!File.Exists(file) || Path.GetExtension(file).ToLowerInvariant() is not (".rbxl" or ".rbxlx"))
+                        throw new IOException("Stud requires an existing .rbxl or .rbxlx place file.");
+                    start.ArgumentList.Add("@@");
+                    start.ArgumentList.Add(Path.GetFullPath(file));
+                    start.ArgumentList.Add("@@");
+                }
+                else
+                {
+                    string argument = App.LaunchSettings.RobloxLaunchArgs;
+                    start.ArgumentList.Add(argument.StartsWith("roblox-studio:", StringComparison.OrdinalIgnoreCase) ||
+                        argument.StartsWith("roblox-studio-auth:", StringComparison.OrdinalIgnoreCase) ? argument : "--studio");
+                }
+
+                using var process = Process.Start(start) ?? throw new IOException("Flatpak did not start.");
+                await process.WaitForExitAsync();
+                if (process.ExitCode != 0)
+                    throw new IOException($"Stud exited with code {process.ExitCode}.");
+            }
+            catch (Exception ex) when (ex is IOException or System.ComponentModel.Win32Exception)
+            {
+                await Frontend.ShowMessageBox($"{ex.Message} Install the Stud Flatpak ({appId}) or choose Wine under Deployment.", MessageBoxImage.Error);
+                App.Terminate(ErrorCode.ERROR_CANCELLED);
+                return;
+            }
+            App.Terminate();
+        }
+
         public static async Task LaunchRoblox(LaunchMode launchMode)
         {
             if (launchMode == LaunchMode.None)
                 throw new InvalidOperationException("No Roblox launch mode set");
+
+            if (OperatingSystem.IsLinux() && App.Settings.Prop.UseMacStudioOnLinux &&
+                launchMode is LaunchMode.Studio or LaunchMode.StudioAuth)
+            {
+                if (App.LaunchSettings.NoLaunchFlag.Active)
+                    App.Terminate();
+                else
+                    await LaunchMacStudioOnLinux();
+                return;
+            }
 
             if (OperatingSystem.IsWindows() && !File.Exists(Path.Combine(Paths.System, "mfplat.dll")))
             {

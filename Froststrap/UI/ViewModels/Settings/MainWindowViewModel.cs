@@ -149,7 +149,7 @@ namespace Froststrap.UI.ViewModels.Settings
 
             OpenAboutCommand = new RelayCommand(OpenAbout);
             SaveSettingsCommand = new RelayCommand(SaveSettings);
-            SaveAndLaunchSettingsCommand = new RelayCommand(SaveAndLaunchSettings);
+            SaveAndLaunchSettingsCommand = new RelayCommand<LaunchMode>(SaveAndLaunchSettings);
             RestartAppCommand = new RelayCommand(RestartApp);
             CloseWindowCommand = new RelayCommand(CloseWindow);
             BreadcrumbItemClickedCommand = new RelayCommand<BreadcrumbItemModel>(HandleBreadcrumbItemClicked);
@@ -181,7 +181,7 @@ namespace Froststrap.UI.ViewModels.Settings
             });
             NavigateToAppearanceCommand = new RelayCommand(() => Navigate("appearance", Strings.Menu_Appearance_Title, Strings.Menu_Appearance_Description, new AppearanceViewModel()));
             NavigateToRegionSelectorCommand = new RelayCommand(() => Navigate("regionselector", Strings.Menu_RegionSelector_Title, Strings.Menu_RegionSelector_Description, new RegionSelectorViewModel()));
-            NavigateToGlobalSettingsCommand = new RelayCommand(() => Navigate("globalsettings", Strings.Menu_GlobalSettings_Title, Strings.Menu_GBSEditor_Description, new GlobalSettingsViewModel()));
+            NavigateToGlobalSettingsCommand = new RelayCommand(() => Navigate("globalsettings", "Roblox Settings", Strings.Menu_GBSEditor_Description, new GlobalSettingsViewModel()));
             NavigateToShortcutsCommand = new RelayCommand(() => Navigate("shortcuts", Strings.Common_Shortcuts, Strings.Menu_Shortcuts_Description, new ShortcutsViewModel()));
             NavigateToQuickPlayCommand = new RelayCommand(() => Navigate("quickplay", Strings.Menu_QuickPlay_Title, Strings.Menu_QuickPlay_Description, new QuickPlayViewModel()));
             NavigateToChannelsCommand = new RelayCommand(() => Navigate("channels", Strings.Common_Deployment, Strings.Menu_Channel_Description, new ChannelViewModel()));
@@ -189,7 +189,7 @@ namespace Froststrap.UI.ViewModels.Settings
             NavigateToGlobalSettingsEditorCommand = new RelayCommand(() =>
             {
                 ObservableCollection<BreadcrumbItemModel> crumbs = [
-                    new() { Content = Strings.Menu_GlobalSettings_Title, Tag = "globalsettings" },
+                    new() { Content = "Roblox Settings", Tag = "globalsettings" },
                     new() { Content = Strings.Common_Editor, Tag = null, IsLast = true }
                 ];
                 Navigate("globalsettingseditor", Strings.Common_Editor, Strings.Menu_GlobalSettingsEditor_Description, new GlobalSettingsEditorViewModel(this), crumbs);
@@ -334,7 +334,7 @@ namespace Froststrap.UI.ViewModels.Settings
             if (OperatingSystem.IsLinux())
                 App.SoberSettings.Save();
 
-            foreach (var pair in App.PendingSettingTasks)
+            foreach (var pair in App.PendingSettingTasks.ToArray())
             {
                 var task = pair.Value;
 
@@ -343,14 +343,17 @@ namespace Froststrap.UI.ViewModels.Settings
                     App.Logger.Info($"Executing pending task '{task}'");
                     task.Execute();
                 }
+                if (!task.Changed)
+                    App.PendingSettingTasks.Remove(pair.Key);
             }
 
-            App.PendingSettingTasks.Clear();
+            if (App.PendingSettingTasks.Count > 0) return;
             RequestSaveNoticeEvent?.Invoke(this, EventArgs.Empty);
         }
 
-        public void SaveAndLaunchSettings()
+        private void SaveAndLaunchSettings(LaunchMode mode)
         {
+            SelectedLaunchMode = mode;
             SaveSettings();
 
             if (!App.LaunchSettings.TestModeFlag.Active)

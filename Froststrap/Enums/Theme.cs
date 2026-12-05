@@ -29,6 +29,8 @@ namespace Froststrap.Enums
         [EnumName(StaticName = "Orange")]
         Orange,
         [EnumName(StaticName = "Pink")]
-        Pink
+        Pink,
+        [EnumName(StaticName = "Evergreen (Christmas)")]
+        Christmas
     }
 }

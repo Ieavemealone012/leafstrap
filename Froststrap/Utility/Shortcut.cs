@@ -139,7 +139,7 @@ namespace Froststrap.Utility
                 {
                     onStatus?.Invoke("Saving icon...");
 
-                    string shortcutsIconDir = Path.Combine(Paths.Cache, "Game Shortcuts");
+                    string shortcutsIconDir = Path.Combine(Paths.Base, "Game Shortcuts");
                     Directory.CreateDirectory(shortcutsIconDir);
 
                     using var ms = new MemoryStream();
@@ -207,7 +207,7 @@ namespace Froststrap.Utility
                 {
                     onStatus?.Invoke("Saving icon...");
 
-                    string shortcutsIconDir = Path.Combine(Paths.Cache, "Game Shortcuts");
+                    string shortcutsIconDir = Path.Combine(Paths.Base, "Game Shortcuts");
                     Directory.CreateDirectory(shortcutsIconDir);
 
                     using var ms = new MemoryStream();
@@ -233,7 +233,8 @@ namespace Froststrap.Utility
             }
 
             onStatus?.Invoke("Creating...");
-            Create(appPath, $"-p \"{deeplink}\"", lnkPath, finalIconPath);
+            if (!Create(appPath, $"-p \"{deeplink}\"", lnkPath, finalIconPath))
+                throw new IOException("Could not save the game shortcut.");
         }
 
         private static void CreateWindowsShortcut(
@@ -310,15 +311,8 @@ namespace Froststrap.Utility
 
         private static void CreateLinuxShortcut(string exePath, string exeArgs, string desktopPath, string? iconPath, bool integrateWithMenu)
         {
-            // An AppImage executes its payload from /tmp/.mount_*. Desktop
-            // entries must point at the original persistent AppImage instead.
-            if (exePath.Contains("/.mount_", StringComparison.Ordinal))
-            {
-                string? appImage = Environment.GetEnvironmentVariable("LEAFSTRAP_APPIMAGE") ??
-                                   Environment.GetEnvironmentVariable("APPIMAGE");
-                if (!string.IsNullOrWhiteSpace(appImage) && File.Exists(appImage))
-                    exePath = Path.GetFullPath(appImage);
-            }
+            if (exePath == Paths.Process)
+                exePath = GetLinuxShortcutTarget(exePath);
 
             string finalDesktopPath = Path.ChangeExtension(desktopPath, ".desktop");
             string appName = Path.GetFileNameWithoutExtension(finalDesktopPath);
@@ -369,6 +363,41 @@ namespace Froststrap.Utility
 
             if (integrateWithMenu || Path.GetFullPath(finalDesktopPath).StartsWith(Path.GetFullPath(GetLinuxAppMenuDir()), StringComparison.Ordinal))
                 RefreshLinuxApplicationMenu();
+        }
+
+        private static string GetLinuxShortcutTarget(string executable)
+        {
+            // Portable previews and AppImages may move or lose their mount after exit.
+            // Keep a private, atomic copy of their self-contained launcher for shortcuts.
+            if (!string.IsNullOrEmpty(typeof(Shortcut).Assembly.Location) ||
+                executable.StartsWith("/usr/", StringComparison.Ordinal) ||
+                executable.StartsWith("/opt/", StringComparison.Ordinal))
+                return executable;
+
+            string directory = Path.Combine(Paths.Base, "ShortcutLauncher");
+            string target = Path.Combine(directory, "Leafstrap");
+            if (Path.GetFullPath(executable) == target)
+                return target;
+
+            Directory.CreateDirectory(directory);
+            var source = new FileInfo(executable);
+            var existing = new FileInfo(target);
+            if (existing.Exists && existing.Length == source.Length &&
+                existing.LastWriteTimeUtc == source.LastWriteTimeUtc)
+                return target;
+
+            string temporary = Path.Combine(directory, Path.GetRandomFileName());
+            try
+            {
+                File.Copy(executable, temporary);
+                File.SetUnixFileMode(temporary, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+                File.Move(temporary, target, true);
+            }
+            finally
+            {
+                File.Delete(temporary);
+            }
+            return target;
         }
 
         private static string EscapeDesktopEntryValue(string value) =>
@@ -429,7 +458,7 @@ namespace Froststrap.Utility
         }
 
         private static string GetLinuxAppMenuDir() =>
-            Path.Combine(Paths.UserProfile, ".local", "share", "applications");
+            Path.Combine(Environment.GetEnvironmentVariable("XDG_DATA_HOME") ?? Path.Combine(Paths.UserProfile, ".local", "share"), "applications");
 
         private static void SaveBitmapAsIcon(Bitmap bitmap, Stream output)
         {

@@ -37,6 +37,18 @@ namespace Froststrap.UI.ViewModels.Settings
         private readonly ISettingsService _settingsService = settingsService ?? throw new ArgumentNullException(nameof(settingsService));
         private readonly IDialogService _dialogService = dialogService ?? throw new ArgumentNullException(nameof(dialogService));
 
+        public List<LinuxGraphicsAdapter> GraphicsAdapters { get; } = LinuxGraphicsAdapter.Detect();
+        public bool CanSelectGraphicsAdapter => GraphicsAdapters.Count > 1;
+        public LinuxGraphicsAdapter SelectedGraphicsAdapter
+        {
+            get => GraphicsAdapters.Find(item => item.Id == App.Settings.Prop.LinuxGraphicsAdapterId) ?? GraphicsAdapters[0];
+            set
+            {
+                if (value != null)
+                    App.Settings.Prop.LinuxGraphicsAdapterId = value.Id;
+            }
+        }
+
         private Dictionary<string, object>? _preResetFlags;
         public event EventHandler? RequestPageReloadEvent;
 

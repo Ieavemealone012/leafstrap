@@ -45,6 +45,7 @@ namespace Froststrap.UI.Elements.Settings
 
         private sealed class HalloweenParticle
         {
+            public double FallSpeed { get; init; }
             public required Control Visual { get; init; }
             public required RotateTransform Rotation { get; init; }
             public double X { get; set; }
@@ -815,7 +816,8 @@ namespace Froststrap.UI.Elements.Settings
             if (overlay is null)
                 return;
 
-            bool enabled = App.Settings.Prop.Theme.GetFinal() == Enums.Theme.Halloween;
+            bool snow = App.Settings.Prop.Theme.GetFinal() == Enums.Theme.Christmas;
+            bool enabled = snow || App.Settings.Prop.Theme.GetFinal() == Enums.Theme.Halloween;
             overlay.IsVisible = enabled;
 
             if (!enabled)
@@ -838,7 +840,10 @@ namespace Froststrap.UI.Elements.Settings
                 _halloweenParticles.Count < 8 &&
                 (now - _halloweenLastSpawn).TotalSeconds >= 1.35)
             {
-                SpawnHalloweenParticle(overlay, initialPlacement: _halloweenParticles.Count < 4);
+                if (snow)
+                    SpawnSnowflake(overlay);
+                else
+                    SpawnHalloweenParticle(overlay, initialPlacement: _halloweenParticles.Count < 4);
                 _halloweenLastSpawn = now;
             }
 
@@ -850,7 +855,7 @@ namespace Froststrap.UI.Elements.Settings
 
                 Canvas.SetLeft(particle.Visual, particle.X);
                 Canvas.SetTop(particle.Visual,
-                    particle.BaseY + Math.Sin(particle.Age * particle.BobSpeed) * particle.BobAmount);
+                    particle.BaseY + particle.FallSpeed * particle.Age + Math.Sin(particle.Age * particle.BobSpeed) * particle.BobAmount);
                 particle.Rotation.Angle = particle.RotationBase + Math.Sin(particle.Age * 2.2) * 7;
 
                 if (particle.Age >= particle.Lifetime)
@@ -914,6 +919,24 @@ namespace Froststrap.UI.Elements.Settings
                 BobAmount = 10 + _halloweenRandom.NextDouble() * 18,
                 BobSpeed = 1.4 + _halloweenRandom.NextDouble() * 1.4,
                 RotationBase = rotationBase
+            });
+        }
+
+        private void SpawnSnowflake(Canvas overlay)
+        {
+            double size = _halloweenRandom.Next(10, 22);
+            var rotation = new RotateTransform();
+            var flake = new TextBlock
+            {
+                Text = "❄", FontSize = size, Foreground = Brushes.White, Opacity = 0.45,
+                RenderTransform = rotation, IsHitTestVisible = false
+            };
+            overlay.Children.Add(flake);
+            _halloweenParticles.Add(new HalloweenParticle
+            {
+                Visual = flake, Rotation = rotation, X = _halloweenRandom.NextDouble() * overlay.Bounds.Width,
+                BaseY = -size, FallSpeed = 26, Velocity = 4, BobAmount = 2, BobSpeed = 1,
+                Lifetime = (overlay.Bounds.Height + size) / 26
             });
         }
 

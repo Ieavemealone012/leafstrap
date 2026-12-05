@@ -131,6 +131,20 @@ namespace Froststrap.UI.ViewModels.Settings
             set => App.Settings.Prop.RobloxTheme = value;
         }
 
+        public static bool CanEditFrameCap => App.GlobalSettings.Loaded;
+        public static bool FramerateUncap
+        {
+            get => int.TryParse(App.GlobalSettings.GetPreset("Rendering.FramerateCap"), out int fps) && fps > 240;
+            set => App.GlobalSettings.SetPreset("Rendering.FramerateCap", value ? 9999 : -1);
+        }
+
+        public static string[] PriorityOptions => ["Normal", "Below normal"];
+        public static string ClientPriority
+        {
+            get => App.Settings.Prop.LowerClientPriority ? "Below normal" : "Normal";
+            set => App.Settings.Prop.LowerClientPriority = value == "Below normal";
+        }
+
         public static bool BackgroundUpdates
         {
             get => App.Settings.Prop.BackgroundUpdatesEnabled;

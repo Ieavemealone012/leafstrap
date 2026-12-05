@@ -22,30 +22,6 @@ SPDX-License-Identifier: MPL-2.0
 
     <ScrollViewer>
         <StackPanel Margin="14">
-            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="6">
-                <controls:CardAction
-                    Grid.Column="0"
-                    Icon="Import"
-                    Header="{x:Static resources:Strings.Menu_BottomButtons_ImportSettings}"
-                    Command="{Binding ImportSettingsCommand}"
-                    CommandParameter="{Binding $parent[UserControl]}" />
-
-                <controls:CardAction
-                    Grid.Column="1"
-                    Icon="RotateCcw"
-                    Header="{x:Static resources:Strings.Menu_BottomButtons_ResetSettingsToDefault}"
-                    Command="{Binding ResetSettingsToDefaultCommand}" />
-
-                <controls:CardAction
-                    Grid.Column="2"
-                    Icon="ArrowRightFromLine"
-                    Header="{x:Static resources:Strings.Menu_BottomButtons_ExportSettings}"
-                    Command="{Binding ExportSettingsCommand}"
-                    CommandParameter="{Binding $parent[UserControl]}" />
-            </Grid>
-
-            <Separator Margin="0,12,0,12" />
-
             <TextBlock
                 FontSize="20"
                 FontWeight="Bold"
@@ -60,22 +36,15 @@ SPDX-License-Identifier: MPL-2.0
                 TextWrapping="Wrap"
                 />
 
-            <controls:CardExpander
-                Header="{x:Static resources:Strings.Menu_Behaviour_AutoUpdate_Title}"
-                Description="{x:Static resources:Strings.Menu_Behaviour_AutoUpdate_Description}"
-                IsExpanded="{Binding AutomaticUpdatesEnabled, Mode=TwoWay}"
-                Classes="NoUserExpansion">
-
-                <controls:CardExpander.HeaderContent>
-                    <ToggleSwitch IsChecked="{Binding AutomaticUpdatesEnabled, Mode=TwoWay}"/>
-                </controls:CardExpander.HeaderContent>
-
-                <controls:OptionControl
-                    Description="{x:Static resources:Strings.Menu_Deployment_AutoPreReleaseUpdate_Description}"
-                    Header="{x:Static resources:Strings.Menu_Deployment_AutoPreReleaseUpdate_Title}">
-                    <ToggleSwitch IsChecked="{Binding PreReleaseUpdatesEnabled, Mode=TwoWay}"/>
-                </controls:OptionControl>
-            </controls:CardExpander>
+            <controls:OptionControl Header="{x:Static resources:Strings.Menu_Behaviour_AutoUpdate_Title}"
+                                    Description="{x:Static resources:Strings.Menu_Behaviour_AutoUpdate_Description}">
+                <ToggleSwitch IsChecked="{Binding AutomaticUpdatesEnabled, Mode=TwoWay}"/>
+            </controls:OptionControl>
+            <controls:OptionControl Header="Include Pre-Releases"
+                                    Description="{x:Static resources:Strings.Menu_Deployment_AutoPreReleaseUpdate_Description}"
+                                    IsEnabled="{Binding AutomaticUpdatesEnabled}">
+                <ToggleSwitch IsChecked="{Binding PreReleaseUpdatesEnabled, Mode=TwoWay}"/>
+            </controls:OptionControl>
 
             <controls:OptionControl
                 Header="{x:Static resources:Strings.Menu_Deployment_MoveInstallation_Title}"
@@ -141,6 +110,36 @@ SPDX-License-Identifier: MPL-2.0
                                     Description="{x:Static resources:Strings.Menu_Channel_RobloxUpgrades_Description}"
                                     IsEnabled="{Binding !IsRobloxInstallationMissing}">
                 <ToggleSwitch IsChecked="{Binding UpdateRoblox, Mode=TwoWay}" />
+            </controls:OptionControl>
+
+
+
+            <controls:OptionControl Header="{x:Static resources:Strings.Menu_Deployment_MultiThread_Title}"
+                                    Description="{x:Static resources:Strings.Menu_Deployment_MultiThread_Description}">
+                <TextBox
+                    Width="200"
+                    Margin="5,0,0,0"
+                    Padding="10,5"
+                    Text="{Binding MaxThreadDownload, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            </controls:OptionControl>
+
+            <controls:OptionControl Header="{x:Static resources:Strings.Menu_Channel_StaticDirectory_Title}"
+                                    Description="{x:Static resources:Strings.Menu_Channel_StaticDirectory_Description}">
+                <ToggleSwitch IsChecked="{Binding StaticDirectory, Mode=TwoWay}" />
+            </controls:OptionControl>
+
+            <controls:OptionControl
+                Header="Roblox version"
+                Description="Choose the Roblox client distribution Leafstrap should use.">
+                <ComboBox MinWidth="200"
+                          ItemsSource="{Binding ClientDistributions.Keys}"
+                          SelectedItem="{Binding SelectedDistribution, Mode=TwoWay}" />
+            </controls:OptionControl>
+
+            <controls:OptionControl
+                Header="Roblox domain"
+                Description="Set the domain Roblox and Leafstrap use. Enter only trusted domains.">
+                <TextBox Width="200" Text="{Binding RobloxDomain, Mode=TwoWay}" />
             </controls:OptionControl>
 
             <controls:CardExpander
@@ -212,35 +211,84 @@ SPDX-License-Identifier: MPL-2.0
                     </controls:OptionControl>
                 </StackPanel>
             </controls:CardExpander>
-
-            <controls:OptionControl Header="{x:Static resources:Strings.Menu_Deployment_MultiThread_Title}"
-                                    Description="{x:Static resources:Strings.Menu_Deployment_MultiThread_Description}">
-                <TextBox
-                    Width="200"
-                    Margin="5,0,0,0"
-                    Padding="10,5"
-                    Text="{Binding MaxThreadDownload, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            <controls:OptionControl IsVisible="{x:Static gv:GlobalViewModel.IsLinux}" IsEnabled="False"
+                                    Header="Override Player Version"
+                                    Description="Sober manages its Android client. Desktop Roblox version hashes apply to Studio on Linux.">
+                <ToggleSwitch IsChecked="False" />
+            </controls:OptionControl>
+            <controls:OptionControl Header="Studio runtime" Description="Wine runs Windows Studio. Stud runs macOS Studio through Rosemary and manages its updates and settings."
+                                    IsVisible="{x:Static gv:GlobalViewModel.IsLinux}">
+                <ComboBox Width="205" ItemsSource="{Binding StudioRuntimeOptions}" SelectedIndex="{Binding StudioRuntimeIndex, Mode=TwoWay}" />
             </controls:OptionControl>
 
-            <controls:OptionControl Header="{x:Static resources:Strings.Menu_Channel_StaticDirectory_Title}"
-                                    Description="{x:Static resources:Strings.Menu_Channel_StaticDirectory_Description}">
-                <ToggleSwitch IsChecked="{Binding StaticDirectory, Mode=TwoWay}" />
-            </controls:OptionControl>
+            <controls:CardExpander IsEnabled="{Binding LeafstrapManagesStudio}"
+                Header="{x:Static resources:Strings.Menu_Deployment_OverrideHash_Title}"
+                Description="{x:Static resources:Strings.Menu_Deployment_OverrideHash_Description}"
+                IsExpanded="{Binding StudioVersionOverrideEnabled, Mode=TwoWay}"
+                Classes="NoUserExpansion">
+                <controls:CardExpander.HeaderContent>
+                    <ToggleSwitch IsChecked="{Binding StudioVersionOverrideEnabled, Mode=TwoWay}" />
+                </controls:CardExpander.HeaderContent>
+                <StackPanel>
+                    <controls:OptionControl
+                        Header="{x:Static resources:Strings.Menu_Deployment_VersionHash_Title}"
+                        Description="{x:Static resources:Strings.Menu_Deployment_VersionHash_Description}">
+                        <StackPanel Spacing="6">
+                            <TextBox
+                                Width="280"
+                                Margin="8,0,0,0"
+                                Padding="10,5"
+                                IsEnabled="{Binding StudioVersionOverrideEnabled}"
+                                PlaceholderText="version-xxxxxxxxxxxxxxxx"
+                                Text="{Binding StudioVersionOverrideHash, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
-            <controls:OptionControl
-                Header="Roblox version"
-                Description="Choose the Roblox client distribution Leafstrap should use.">
-                <ComboBox MinWidth="200"
-                          ItemsSource="{Binding ClientDistributions.Keys}"
-                          SelectedItem="{Binding SelectedDistribution, Mode=TwoWay}" />
-            </controls:OptionControl>
+                            <StackPanel
+                                Orientation="Horizontal"
+                                Margin="8,0,0,0"
+                                IsVisible="{Binding !IsStudioHashIdle}">
 
-            <controls:OptionControl
-                Header="Roblox domain"
-                Description="Set the domain Roblox and Leafstrap use. Enter only trusted domains.">
-                <TextBox Width="200" Text="{Binding RobloxDomain, Mode=TwoWay}" />
-            </controls:OptionControl>
+                                <ui:FAProgressRing
+                                    Width="18"
+                                    Height="18"
+                                    Margin="0,0,8,0"
+                                    IsIndeterminate="True"
+                                    IsVisible="{Binding IsStudioHashChecking}" />
 
+                                <Image
+                                    Source="avares://Leafstrap/Resources/MessageBox/Information.png"
+                                    Width="18"
+                                    Height="18"
+                                    Margin="0,0,8,0"
+                                    RenderOptions.BitmapInterpolationMode="HighQuality"
+                                    IsVisible="{Binding IsStudioHashValid}" />
+
+                                <Image
+                                    Source="avares://Leafstrap/Resources/MessageBox/Error.png"
+                                    Width="18"
+                                    Height="18"
+                                    Margin="0,0,8,0"
+                                    RenderOptions.BitmapInterpolationMode="HighQuality"
+                                    IsVisible="{Binding IsStudioHashInvalid}" />
+
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    TextWrapping="Wrap"
+                                    Text="{Binding StudioHashValidationMessage}"
+                                    Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </controls:OptionControl>
+
+                    <controls:OptionControl
+                        Header="Available Version Hashes">
+                        <Button
+                            Command="{Binding BrowseStudioVersionHashCommand}"
+                            CommandParameter="{Binding $parent[UserControl]}"
+                            IsEnabled="{Binding StudioVersionOverrideEnabled}"
+                            Content="Show Available Versions"/>
+                    </controls:OptionControl>
+                </StackPanel>
+            </controls:CardExpander>
             <controls:CardExpander
                 Header="{x:Static resources:Strings.Menu_Deployment_PlayerChannel_Title}"
                 Description="{x:Static resources:Strings.Menu_Deployment_Channel_Description}"
@@ -367,76 +415,10 @@ SPDX-License-Identifier: MPL-2.0
                 TextWrapping="Wrap"
                 />
 
-            <controls:CardExpander
-                Header="{x:Static resources:Strings.Menu_Deployment_OverrideHash_Title}"
-                Description="{x:Static resources:Strings.Menu_Deployment_OverrideHash_Description}"
-                IsExpanded="{Binding StudioVersionOverrideEnabled, Mode=TwoWay}"
-                Classes="NoUserExpansion">
-                <controls:CardExpander.HeaderContent>
-                    <ToggleSwitch IsChecked="{Binding StudioVersionOverrideEnabled, Mode=TwoWay}" />
-                </controls:CardExpander.HeaderContent>
-                <StackPanel>
-                    <controls:OptionControl
-                        Header="{x:Static resources:Strings.Menu_Deployment_VersionHash_Title}"
-                        Description="{x:Static resources:Strings.Menu_Deployment_VersionHash_Description}">
-                        <StackPanel Spacing="6">
-                            <TextBox
-                                Width="280"
-                                Margin="8,0,0,0"
-                                Padding="10,5"
-                                IsEnabled="{Binding StudioVersionOverrideEnabled}"
-                                PlaceholderText="version-xxxxxxxxxxxxxxxx"
-                                Text="{Binding StudioVersionOverrideHash, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
-                            <StackPanel
-                                Orientation="Horizontal"
-                                Margin="8,0,0,0"
-                                IsVisible="{Binding !IsStudioHashIdle}">
-
-                                <ui:FAProgressRing
-                                    Width="18"
-                                    Height="18"
-                                    Margin="0,0,8,0"
-                                    IsIndeterminate="True"
-                                    IsVisible="{Binding IsStudioHashChecking}" />
-
-                                <Image
-                                    Source="avares://Leafstrap/Resources/MessageBox/Information.png"
-                                    Width="18"
-                                    Height="18"
-                                    Margin="0,0,8,0"
-                                    RenderOptions.BitmapInterpolationMode="HighQuality"
-                                    IsVisible="{Binding IsStudioHashValid}" />
-
-                                <Image
-                                    Source="avares://Leafstrap/Resources/MessageBox/Error.png"
-                                    Width="18"
-                                    Height="18"
-                                    Margin="0,0,8,0"
-                                    RenderOptions.BitmapInterpolationMode="HighQuality"
-                                    IsVisible="{Binding IsStudioHashInvalid}" />
-
-                                <TextBlock
-                                    VerticalAlignment="Center"
-                                    TextWrapping="Wrap"
-                                    Text="{Binding StudioHashValidationMessage}"
-                                    Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                            </StackPanel>
-                        </StackPanel>
-                    </controls:OptionControl>
-
-                    <controls:OptionControl
-                        Header="Available Version Hashes">
-                        <Button
-                            Command="{Binding BrowseStudioVersionHashCommand}"
-                            CommandParameter="{Binding $parent[UserControl]}"
-                            IsEnabled="{Binding StudioVersionOverrideEnabled}"
-                            Content="Show Available Versions"/>
-                    </controls:OptionControl>
-                </StackPanel>
-            </controls:CardExpander>
 
             <controls:CardExpander
+                IsEnabled="{Binding LeafstrapManagesStudio}"
                 Header="{x:Static resources:Strings.Menu_Deployment_StudioChannel_Title}"
                 Description="{x:Static resources:Strings.Menu_Deployment_Channel_Description}"
                 IsExpanded="True">

@@ -42,6 +42,7 @@ namespace Froststrap.Models.Persistable
         public bool AutoCloseCrashHandler { get; set; }
         public CleanerOptions CleanerOptions { get; set; } = CleanerOptions.Never;
         public List<string> CleanerDirectories { get; set; } = [];
+        public bool LowerClientPriority { get; set; }
         public bool BackgroundUpdatesEnabled { get; set; }
         public bool LaunchWithVirtualDisplay { get; set; }
         public bool SoftKeyEnabled { get; set; }
@@ -105,6 +106,8 @@ namespace Froststrap.Models.Persistable
 
         // Linux Settings page
         public bool EnableWebView2 { get; set; } = true;
+        public bool UseMacStudioOnLinux { get; set; }
+        public string LinuxGraphicsAdapterId { get; set; } = "";
         public string? StudioVirtualDesktop { get; set; } = string.Empty;
         public string? StudioLauncher { get; set; } = string.Empty;
         public StudioRenderer StudioRenderer { get; set; } = StudioRenderer.DXVK;

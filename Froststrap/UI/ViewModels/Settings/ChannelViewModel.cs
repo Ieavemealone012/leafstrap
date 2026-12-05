@@ -35,6 +35,19 @@ namespace Froststrap.UI.ViewModels.Settings
             BrowseStudioVersionHashCommand = new AsyncRelayCommand<object?>(BrowseStudioVersionHashAsync);
         }
 
+        public static string[] StudioRuntimeOptions => ["Windows Studio (Wine)", "macOS Studio (Stud)"];
+        public bool LeafstrapManagesStudio => !OperatingSystem.IsLinux() || !App.Settings.Prop.UseMacStudioOnLinux;
+        public int StudioRuntimeIndex
+        {
+            get => App.Settings.Prop.UseMacStudioOnLinux ? 1 : 0;
+            set
+            {
+                if (value is not (0 or 1)) return;
+                App.Settings.Prop.UseMacStudioOnLinux = value == 1;
+                OnPropertyChanged(nameof(LeafstrapManagesStudio));
+            }
+        }
+
         public static IEnumerable<UpdateCheck> UpdateCheckValues => Enum.GetValues<UpdateCheck>();
 
         public bool AutomaticUpdatesEnabled

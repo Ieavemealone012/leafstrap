@@ -1068,6 +1068,18 @@ internal partial class Bootstrapper : IDisposable
             {
                 _appPid = process.Id;
             }
+            if (App.Settings.Prop.LowerClientPriority && _appPid > 0)
+            {
+                try
+                {
+                    using var client = Process.GetProcessById(_appPid);
+                    client.PriorityClass = ProcessPriorityClass.BelowNormal;
+                }
+                catch (Exception ex)
+                {
+                    App.Logger.Warn($"Could not set client priority: {ex.Message}");
+                }
+            }
         }
         catch (Win32Exception ex) when (ex.NativeErrorCode == 1223)
         {
@@ -1110,6 +1122,15 @@ internal partial class Bootstrapper : IDisposable
 
         // allow for window to show, since the log is created pretty far beforehand
         await Task.Delay(1000);
+    }
+
+    private static void ApplyLinuxPriority(ProcessStartInfo startInfo)
+    {
+        if (App.Settings.Prop.LowerClientPriority && File.Exists("/usr/bin/nice"))
+        {
+            startInfo.Arguments = $"-n 5 \"{startInfo.FileName}\" {startInfo.Arguments}";
+            startInfo.FileName = "/usr/bin/nice";
+        }
     }
 
     private async Task LaunchViaSober(List<int> autoclosePids)
@@ -1223,14 +1244,18 @@ internal partial class Bootstrapper : IDisposable
         SetStatus(Strings.Bootstrapper_Status_StartingSober);
 
         Utility.Processes.KillSober();
+        string gpuOptions = string.Concat(LinuxGraphicsAdapter.LaunchEnvironment()
+            .Select(pair => $"--env={pair.Key}={pair.Value} "));
         App.Logger.Debug($"Launching Sober via flatpak with args: {_launchCommandLine}");
 
         var startInfo = new ProcessStartInfo
         {
             FileName = "flatpak",
-            Arguments = $"run {SoberFlatpakId} {_launchCommandLine}",
+            Arguments = $"run {gpuOptions}{SoberFlatpakId} {_launchCommandLine}",
             UseShellExecute = false,
         };
+
+        ApplyLinuxPriority(startInfo);
 
         try
         {
@@ -2910,9 +2935,13 @@ internal partial class Bootstrapper : IDisposable
             WorkingDirectory = _latestVersionDirectory
         };
 
+        foreach (var pair in LinuxGraphicsAdapter.LaunchEnvironment())
+            startInfo.Environment[pair.Key] = pair.Value;
         startInfo.Environment["WINEPREFIX"] = wineMgr.PrefixDir;
         foreach (var kv in env)
             startInfo.Environment[kv.Key] = kv.Value;
+
+        ApplyLinuxPriority(startInfo);
 
         var autoclosePids = new List<int>();
         foreach (var integration in App.Settings.Prop.CustomIntegrations)
