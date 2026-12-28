@@ -1,0 +1,64 @@
+name: macOS mod check
+on:
+  push:
+    branches: [claude/macos-mod-check]
+
+jobs:
+  check:
+    runs-on: macos-latest
+    steps:
+      - name: Inspect the real Roblox macOS client and what editing it does
+        shell: bash
+        run: |
+          set -u
+          echo "runner arch: $(uname -m)  macOS: $(sw_vers -productVersion)"
+
+          VERSION=$(curl -fsS https://clientsettingscdn.roblox.com/v2/client-version/MacPlayer | python3 -c 'import sys,json; print(json.load(sys.stdin)["clientVersionUpload"])')
+          echo "MacPlayer version: $VERSION"
+          ARCH_PATH=$([ "$(uname -m)" = arm64 ] && echo "mac/arm64" || echo "mac")
+          URL="https://setup.rbxcdn.com/$ARCH_PATH/$VERSION-RobloxPlayer.zip"
+          echo "downloading $URL"
+          curl -fSL -o player.zip "$URL" || { echo "DOWNLOAD FAILED"; exit 1; }
+          mkdir player && unzip -q player.zip -d player
+
+          echo; echo "=== zip layout (depth 3)"
+          find player -maxdepth 3 | sort | head -40
+          APP=$(find player -maxdepth 2 -name '*.app' | head -1)
+          echo "APP=$APP"
+
+          echo; echo "=== Contents / Resources"
+          ls "$APP/Contents"
+          ls "$APP/Contents/Resources" | head -30
+          echo "content dir exists: $([ -d "$APP/Contents/Resources/content" ] && echo yes || echo NO)"
+          for d in content ExtraContent PlatformContent; do
+            echo "  Resources/$d: $([ -d "$APP/Contents/Resources/$d" ] && echo present || echo missing)  MacOS/$d: $([ -d "$APP/Contents/MacOS/$d" ] && echo present || echo missing)"
+          done
+          echo "ClientSettings dir (MacOS/ClientSettings): $([ -d "$APP/Contents/MacOS/ClientSettings" ] && echo present || echo 'absent (created by Leafstrap)')"
+
+          echo; echo "=== binary arch"
+          for b in "$APP"/Contents/MacOS/*; do [ -f "$b" ] && echo "$b: $(lipo -archs "$b" 2>&1)"; done
+
+          echo; echo "=== signature as shipped"
+          codesign -dv --verbose=2 "$APP" 2>&1 | head -12
+          codesign --verify --deep --strict --verbose=2 "$APP" 2>&1; echo "verify (as shipped) exit: $?"
+
+          BIN=$(find "$APP/Contents/MacOS" -maxdepth 1 -type f | head -1)
+          run_probe () {
+            echo "--- launching $(basename "$BIN") for 12s ($1)"
+            ( "$BIN" >/tmp/probe.out 2>&1 & PID=$!; sleep 12; if kill -0 $PID 2>/dev/null; then echo "still running after 12s -> not killed at launch"; kill $PID 2>/dev/null; else wait $PID; echo "exited early, status $?"; fi )
+            head -c 600 /tmp/probe.out
+          }
+          run_probe "as shipped"
+
+          echo; echo "=== simulate a mod: change one file under Resources/content"
+          TARGET=$(find "$APP/Contents/Resources/content" -type f -name '*.png' 2>/dev/null | head -1)
+          echo "modding: $TARGET"
+          [ -n "$TARGET" ] && printf 'MOD' >> "$TARGET"
+          codesign --verify --deep --strict --verbose=2 "$APP" 2>&1; echo "verify (after mod) exit: $?"
+          spctl --assess --type execute -vv "$APP" 2>&1; echo "spctl (after mod) exit: $?"
+          run_probe "after mod, not re-signed"
+
+          echo; echo "=== ad-hoc re-sign"
+          codesign --force --deep --sign - "$APP" 2>&1 | tail -3; echo "resign exit: $?"
+          codesign --verify --deep --strict --verbose=2 "$APP" 2>&1; echo "verify (after resign) exit: $?"
+          run_probe "after mod + ad-hoc re-sign"
