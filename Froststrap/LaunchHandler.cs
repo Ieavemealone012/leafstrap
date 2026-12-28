@@ -217,10 +217,50 @@ namespace Froststrap
             App.Terminate();
         }
 
+        private static async Task LaunchWithQuadra(LaunchMode launchMode)
+        {
+            var install = QuadraLauncher.Locate();
+            if (install == null)
+            {
+                await Frontend.ShowMessageBox(
+                    "Leafstrap launches Roblox through Quadra on Linux, but Quadra is not installed.\n\n" +
+                    $"Install it with:\n{QuadraLauncher.InstallCommand}\n\n" +
+                    $"or from Flathub ({QuadraLauncher.FlatpakId}). You can also turn off \"Launch Roblox with Quadra\" " +
+                    "in Linux Settings to use Sober and Wine instead.",
+                    MessageBoxImage.Error);
+                App.Terminate(ErrorCode.ERROR_FILE_NOT_FOUND);
+                return;
+            }
+
+            try
+            {
+                await QuadraLauncher.StartAsync(install, launchMode);
+            }
+            catch (IOException ex)
+            {
+                App.Logger.Error($"Quadra launch failed: {ex.Message}");
+                await Frontend.ShowMessageBox($"{ex.Message}\n\nCheck that Quadra starts on its own, or turn off \"Launch Roblox with Quadra\" in Linux Settings.", MessageBoxImage.Error);
+                App.Terminate(ErrorCode.ERROR_CANCELLED);
+                return;
+            }
+
+            App.Terminate();
+        }
+
         public static async Task LaunchRoblox(LaunchMode launchMode)
         {
             if (launchMode == LaunchMode.None)
                 throw new InvalidOperationException("No Roblox launch mode set");
+
+            if (OperatingSystem.IsLinux() && App.Settings.Prop.UseQuadraOnLinux &&
+                launchMode is LaunchMode.Player or LaunchMode.Studio or LaunchMode.StudioAuth)
+            {
+                if (App.LaunchSettings.NoLaunchFlag.Active)
+                    App.Terminate();
+                else
+                    await LaunchWithQuadra(launchMode);
+                return;
+            }
 
             if (OperatingSystem.IsLinux() && App.Settings.Prop.UseMacStudioOnLinux &&
                 launchMode is LaunchMode.Studio or LaunchMode.StudioAuth)
