@@ -108,6 +108,7 @@ namespace Froststrap.Models.Persistable
         public bool EnableWebView2 { get; set; } = true;
         public bool UseMacStudioOnLinux { get; set; }
         public bool UseQuadraOnLinux { get; set; } = true;
+        public bool UseQuadraForStudioOnLinux { get; set; }
         public string LinuxGraphicsAdapterId { get; set; } = "";
         public string? StudioVirtualDesktop { get; set; } = string.Empty;
         public string? StudioLauncher { get; set; } = string.Empty;

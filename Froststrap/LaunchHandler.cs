@@ -252,8 +252,9 @@ namespace Froststrap
             if (launchMode == LaunchMode.None)
                 throw new InvalidOperationException("No Roblox launch mode set");
 
-            if (OperatingSystem.IsLinux() && App.Settings.Prop.UseQuadraOnLinux &&
-                launchMode is LaunchMode.Player or LaunchMode.Studio or LaunchMode.StudioAuth)
+            if (OperatingSystem.IsLinux() &&
+                ((launchMode is LaunchMode.Player && App.Settings.Prop.UseQuadraOnLinux) ||
+                 (launchMode is LaunchMode.Studio or LaunchMode.StudioAuth && App.Settings.Prop.UseQuadraForStudioOnLinux)))
             {
                 if (App.LaunchSettings.NoLaunchFlag.Active)
                     App.Terminate();

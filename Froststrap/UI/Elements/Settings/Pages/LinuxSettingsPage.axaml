@@ -23,10 +23,16 @@ SPDX-License-Identifier: MPL-2.0
     <ScrollViewer>
         <StackPanel Margin="14">
 
-            <controls:OptionControl Header="Launch Roblox with Quadra"
+            <controls:OptionControl Header="Launch Roblox Player with Quadra"
                                     IsVisible="{x:Static gv:GlobalViewModel.IsLinux}"
-                                    Description="Run the Roblox Player and Roblox Studio through Quadra (the macOS client on Rosemary) instead of Sober and Wine. Quadra manages its own Roblox install, so Leafstrap mods and FastFlags are not applied while this is on.">
+                                    Description="Run the Roblox Player through Quadra (the macOS client on Rosemary) instead of Sober. Quadra manages its own Roblox install, so Leafstrap mods and FastFlags are not applied while this is on.">
                 <ToggleSwitch IsChecked="{Binding UseQuadraOnLinux, Mode=TwoWay}" />
+            </controls:OptionControl>
+
+            <controls:OptionControl Header="Launch Roblox Studio with Quadra (experimental)"
+                                    IsVisible="{x:Static gv:GlobalViewModel.IsLinux}"
+                                    Description="Run Roblox Studio through Quadra instead of Wine or Stud. Off by default, so Studio keeps launching the way it did before. Leafstrap mods and FastFlags are not applied while this is on.">
+                <ToggleSwitch IsChecked="{Binding UseQuadraForStudioOnLinux, Mode=TwoWay}" />
             </controls:OptionControl>
 
             <Separator Margin="0,8,0,4" IsVisible="{x:Static gv:GlobalViewModel.IsLinux}" />

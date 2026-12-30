@@ -173,6 +173,12 @@ namespace Froststrap.UI.ViewModels.Settings
             set => App.Settings.Prop.UseQuadraOnLinux = value;
         }
 
+        public static bool UseQuadraForStudioOnLinux
+        {
+            get => App.Settings.Prop.UseQuadraForStudioOnLinux;
+            set => App.Settings.Prop.UseQuadraForStudioOnLinux = value;
+        }
+
         public static bool EnableWebView2
         {
             get => App.Settings.Prop.EnableWebView2;
