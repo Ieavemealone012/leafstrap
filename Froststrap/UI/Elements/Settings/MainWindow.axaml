@@ -43,7 +43,7 @@ SPDX-License-Identifier: MPL-2.0
     </base:AvaloniaWindow.Resources>
 
     <Grid RowDefinitions="Auto,*,56">
-        <Grid Width="215" Margin="10,4" HorizontalAlignment="Left" IsVisible="{Binding #NavView.IsPaneOpen}">
+        <Grid x:Name="SearchHost" Width="215" Margin="10,4" HorizontalAlignment="Left" IsVisible="{Binding #NavView.IsPaneOpen}">
             <TextBox x:Name="SettingsSearchBox"
                      Height="36"
                      Padding="10,0,34,0"

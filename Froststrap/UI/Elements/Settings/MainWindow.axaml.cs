@@ -74,6 +74,11 @@ namespace Froststrap.UI.Elements.Settings
         {
             Instance = this;
             InitializeComponent();
+
+            // The title bar is extended into the window, so on macOS the close/minimize/zoom buttons sit
+            // on top of whatever is in the top-left corner. Move the search box below them.
+            if (OperatingSystem.IsMacOS())
+                SearchHost.Margin = new Thickness(10, 40, 10, 4);
         }
 
         public MainWindow(bool showAlreadyRunningWarning) : this()
